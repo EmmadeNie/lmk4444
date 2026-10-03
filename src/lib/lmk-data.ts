@@ -1,0 +1,31 @@
+import tattoo1 from "@/assets/lmk-tattoo-1.jpeg.asset.json";
+import tattoo2 from "@/assets/lmk-tattoo-2.jpeg.asset.json";
+import tattoo3 from "@/assets/lmk-tattoo-3.jpeg.asset.json";
+import tattoo4 from "@/assets/lmk-tattoo-4.jpeg.asset.json";
+import tattoo5 from "@/assets/lmk-tattoo-5.jpeg.asset.json";
+import tattoo6 from "@/assets/lmk-tattoo-6.jpeg.asset.json";
+import tattoo7 from "@/assets/lmk-tattoo-7.jpeg.asset.json";
+import tattoo8 from "@/assets/lmk-tattoo-8.jpeg.asset.json";
+import tattoo9 from "@/assets/lmk-tattoo-9.jpeg.asset.json";
+import tattoo10 from "@/assets/lmk-tattoo-10.jpeg.asset.json";
+
+export type TattooCategory = "Geometric" | "Typography" | "Figurative" | "Botanical" | "Blackwork";
+
+export const tattoos = [
+  { id: "T01", src: tattoo1.url, category: "Geometric" as const, alt: "Fine-line nested square tattoo" },
+  { id: "T02", src: tattoo2.url, category: "Typography" as const, alt: "Small scientific formula tattoo" },
+  { id: "T03", src: tattoo3.url, category: "Typography" as const, alt: "Scientific notation tattoo near the elbow" },
+  { id: "T04", src: tattoo4.url, category: "Figurative" as const, alt: "Small hand-drawn face tattoo" },
+  { id: "T05", src: tattoo5.url, category: "Figurative" as const, alt: "Fine-line winged creature tattoo" },
+  { id: "T06", src: tattoo6.url, category: "Figurative" as const, alt: "Blackwork figure with flying birds tattoo" },
+  { id: "T07", src: tattoo7.url, category: "Typography" as const, alt: "Layered FOCUS lettering tattoo" },
+  { id: "T08", src: tattoo8.url, category: "Botanical" as const, alt: "Large fine-line botanical back tattoo" },
+  { id: "T09", src: tattoo9.url, category: "Figurative" as const, alt: "Abstract falling figures tattoo" },
+  { id: "T10", src: tattoo10.url, category: "Blackwork" as const, alt: "Geometric blackwork armband tattoo" },
+];
+
+export const sampleProducts = [
+  { id: "S01", name: "Studio print 01", kind: "Archival print · sample", price: 80 },
+  { id: "S02", name: "Object study 01", kind: "Small edition · sample", price: 140 },
+  { id: "S03", name: "Studio garment 01", kind: "Cotton · sample", price: 95 },
+];
