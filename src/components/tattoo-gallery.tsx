@@ -21,14 +21,14 @@ export function TattooGallery() {
       </div>
       <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
         {visible.map((tattoo, index) => (
-          <button key={tattoo.id} className="group mb-4 block w-full break-inside-avoid text-left" onClick={() => setSelected(tattoo)} aria-label={`Open ${tattoo.category} tattoo ${tattoo.id}`}>
+          <Button key={tattoo.id} variant="ghost" className="group mb-4 block min-h-0 w-full break-inside-avoid px-0 text-left normal-case" onClick={() => setSelected(tattoo)} aria-label={`Open ${tattoo.category} tattoo ${tattoo.id}`}>
             <div className="overflow-hidden bg-structure/15">
               <img src={tattoo.src} alt={tattoo.alt} className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.025] ${index % 3 === 1 ? "aspect-[4/5]" : index % 3 === 2 ? "aspect-square" : "aspect-[3/4]"}`} />
             </div>
             <div className="flex justify-between border-b border-structure/60 py-3 text-xs uppercase">
               <span>{tattoo.id}</span><span className="text-metadata">{tattoo.category}</span>
             </div>
-          </button>
+          </Button>
         ))}
       </div>
       {selected ? (

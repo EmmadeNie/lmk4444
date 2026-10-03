@@ -1,24 +1,68 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { SiteShell } from "@/components/site-shell";
+import { tattoos, sampleProducts } from "@/lib/lmk-data";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [
+    { title: "LMK — Interdisciplinary artist" },
+    { name: "description", content: "LMK creates work across tattoo, installation, projects, and limited editions." },
+    { property: "og:title", content: "LMK — Interdisciplinary artist" },
+    { property: "og:description", content: "Tattoo, installation, projects, and limited editions by LMK." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <SiteShell>
+      <section className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-screen-2xl grid-cols-12 gap-4 px-5 pb-24 pt-10 md:px-8 md:pt-14">
+        <div className="relative col-span-12 md:col-span-7">
+          <div className="overflow-hidden bg-structure/15"><img src={tattoos[8].src} alt={tattoos[8].alt} className="aspect-[4/5] w-full object-cover md:aspect-[3/4]" /></div>
+          <div className="absolute -bottom-10 right-4 hidden w-44 overflow-hidden border-4 border-background lg:block"><img src={tattoos[0].src} alt={tattoos[0].alt} className="aspect-[3/4] w-full object-cover" /></div>
+        </div>
+        <div className="col-span-12 flex flex-col justify-center py-12 md:col-span-5 md:pl-10">
+          <span className="mb-5 text-xs font-semibold uppercase text-metadata">LMK / Interdisciplinary artist</span>
+          <h1 className="font-display text-5xl uppercase leading-[0.92] sm:text-6xl lg:text-7xl">Discipline<br />as <span className="text-discipline">constraint</span></h1>
+          <p className="mt-8 max-w-md text-lg leading-relaxed text-muted-foreground">A practice moving between permanent lines, spatial work, independent projects, and limited objects.</p>
+          <Link to="/projects" className="mt-10 inline-flex w-fit items-center gap-3 bg-discipline px-4 py-3 text-sm font-semibold uppercase text-primary-foreground transition-colors hover:bg-interactive">View all projects <ArrowRight size={16} /></Link>
+        </div>
+      </section>
+
+      <section className="border-y border-structure/60 bg-structure/10 px-5 py-24 md:px-8">
+        <div className="mx-auto grid max-w-screen-2xl gap-20 lg:grid-cols-2">
+          <div>
+            <span className="text-xs font-semibold uppercase text-discipline">01 / Ink</span>
+            <h2 className="mt-5 font-display text-4xl uppercase">LMKtattoo</h2>
+            <p className="my-6 max-w-md text-muted-foreground">Fine-line, geometric, figurative, botanical, typographic, and blackwork pieces.</p>
+            <div className="grid grid-cols-2 gap-4"><img src={tattoos[5].src} alt={tattoos[5].alt} className="aspect-square w-full object-cover" /><img src={tattoos[7].src} alt={tattoos[7].alt} className="aspect-square w-full object-cover" /></div>
+            <Link to="/tattoo" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase text-interactive">Open tattoo archive <ArrowRight size={14} /></Link>
+          </div>
+          <div className="lg:pt-24">
+            <span className="text-xs font-semibold uppercase text-metadata">02 / Space</span>
+            <h2 className="mt-5 font-display text-4xl uppercase">LMKinstallations</h2>
+            <p className="my-6 max-w-md text-muted-foreground">A dedicated space for installations and site-responsive work as the archive grows.</p>
+            <div className="grid aspect-video place-items-center border border-structure bg-card p-8"><span className="font-display text-2xl uppercase text-structure">Archive awaiting work</span></div>
+            <Link to="/installations" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase text-interactive">Enter installations <ArrowRight size={14} /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-screen-2xl px-5 py-28 md:px-8">
+        <div className="mb-10 flex items-end justify-between"><h2 className="font-display text-3xl uppercase">Project index</h2><Link to="/projects" className="text-xs uppercase text-interactive">Full index</Link></div>
+        <div className="border-t border-structure">
+          {[['001','Tattoo archive','Tattoo'],['002','Installation archive','Installation'],['003','Ongoing studies','Mixed media']].map((item) => <div key={item[0]} className="grid grid-cols-12 items-center border-b border-structure/60 py-6"><span className="col-span-2 text-xs text-muted-foreground">{item[0]}</span><span className="col-span-7 font-semibold uppercase">{item[1]}</span><span className="col-span-3 text-right text-xs uppercase text-metadata">{item[2]}</span></div>)}
+        </div>
+      </section>
+
+      <section className="mx-auto mb-28 max-w-screen-2xl px-5 md:px-8">
+        <div className="border border-structure bg-card p-6 md:p-12">
+          <div className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"><div><span className="text-xs font-bold uppercase text-commerce">Sample editions</span><h2 className="mt-3 font-display text-4xl uppercase">LMKshop</h2></div><Link to="/shop" className="text-xs uppercase text-commerce">Browse sample shop</Link></div>
+          <div className="grid gap-7 md:grid-cols-3">{sampleProducts.map((product, index) => <div key={product.id}><div className="grid aspect-[4/5] place-items-center bg-background"><span className="font-display text-5xl text-structure">{String(index + 1).padStart(2,'0')}</span></div><div className="mt-4 flex justify-between gap-4"><div><h3 className="text-sm font-semibold uppercase">{product.name}</h3><span className="text-xs text-muted-foreground">{product.kind}</span></div><span className="text-sm text-commerce">€{product.price}</span></div></div>)}</div>
+        </div>
+      </section>
+    </SiteShell>
   );
 }
