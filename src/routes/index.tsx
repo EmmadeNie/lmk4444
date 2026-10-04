@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AboutBanner } from "@/components/about-banner";
+import { HowIWork } from "@/components/how-i-work";
 import { SiteShell } from "@/components/site-shell";
 
 export const Route = createFileRoute("/")({
@@ -25,7 +26,8 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <SiteShell>
-      <AboutBanner headingLevel="h1" fitScreen />
+      <AboutBanner headingLevel="h1" fitScreen overlapped />
+      <HowIWork variant="black" overlap />
     </SiteShell>
   );
 }
