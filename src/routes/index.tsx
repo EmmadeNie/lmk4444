@@ -58,10 +58,11 @@ function Index() {
         <div className="grid grid-cols-12 gap-y-10 md:gap-x-8">
           <div className="col-span-12 md:col-span-5 lg:col-span-4">
             <div className="relative aspect-[4/5] overflow-hidden border border-structure">
-              <MountainArt seed={41} look={3} density={18} className="absolute inset-0" />
-              <span className="absolute bottom-3 left-3 bg-background/80 px-2 py-1 text-xs uppercase text-metadata">
-                Portrait placeholder
-              </span>
+              <img
+                src={about.portrait.src}
+                alt={about.portrait.alt}
+                className="absolute inset-0 h-full w-full object-cover object-[62%_50%]"
+              />
             </div>
           </div>
           <div className="col-span-12 flex flex-col justify-center md:col-span-7 md:col-start-7 lg:col-span-6 lg:col-start-6">

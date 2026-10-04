@@ -1,3 +1,4 @@
+import aboutPortrait from "@/assets/lmk-about-portrait.jpg";
 import tattoo1 from "@/assets/lmk-tattoo-1.jpeg.asset.json";
 import tattoo2 from "@/assets/lmk-tattoo-2.jpeg.asset.json";
 import tattoo3 from "@/assets/lmk-tattoo-3.jpeg.asset.json";
@@ -47,6 +48,7 @@ export const projects: readonly LmkProject[] = [
 export const about = {
   label: "About me",
   heading: "Hi, I'm LMK",
+  portrait: { src: aboutPortrait, alt: "LMK in profile, lit by blue light through haze" },
   paragraphs: [
     "Placeholder bio. I'm an interdisciplinary artist working across tattoo, installation, independent projects, and limited editions.",
     "Placeholder bio. Replace this with a few lines about where you work, how you got here, and what drives the practice.",
