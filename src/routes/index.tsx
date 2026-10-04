@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { MountainArt } from "@/components/mountain-art";
 import { SiteShell } from "@/components/site-shell";
 import { tattoos, sampleProducts } from "@/lib/lmk-data";
 
@@ -18,16 +19,16 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <SiteShell>
-      <section className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-screen-2xl grid-cols-12 gap-4 px-5 pb-24 pt-10 md:px-8 md:pt-14">
-        <div className="relative col-span-12 md:col-span-7">
-          <div className="overflow-hidden bg-structure/15"><img src={tattoos[8].src} alt={tattoos[8].alt} className="aspect-[4/5] w-full object-cover md:aspect-[3/4]" /></div>
-          <div className="absolute -bottom-10 right-4 hidden w-44 overflow-hidden border-4 border-background lg:block"><img src={tattoos[0].src} alt={tattoos[0].alt} className="aspect-[3/4] w-full object-cover" /></div>
-        </div>
-        <div className="col-span-12 flex flex-col justify-center py-12 md:col-span-5 md:pl-10">
+      <section className="relative isolate overflow-hidden border-b border-structure/60">
+        <MountainArt seed={7} stripes density={34} className="absolute inset-0 -z-20" />
+        <div className="absolute inset-0 -z-10 bg-background/70 md:bg-transparent md:bg-gradient-to-r md:from-background/90 md:via-background/55 md:to-transparent" />
+        <div className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-screen-2xl grid-cols-12 gap-4 px-5 pb-24 pt-10 md:px-8 md:pt-14">
+        <div className="col-span-12 flex flex-col justify-center py-12 md:col-span-7 lg:col-span-6">
           <span className="mb-5 text-xs font-semibold uppercase text-metadata">LMK / Interdisciplinary artist</span>
           <h1 className="break-words font-display text-5xl uppercase leading-[0.92] sm:text-5xl lg:text-6xl">Discipline<br />as <span className="text-discipline">constraint</span></h1>
           <p className="mt-8 max-w-md text-lg leading-relaxed text-muted-foreground">A practice moving between permanent lines, spatial work, independent projects, and limited objects.</p>
           <Link to="/projects" className="mt-10 inline-flex w-fit items-center gap-3 bg-discipline px-4 py-3 text-sm font-semibold uppercase text-primary-foreground transition-colors hover:bg-interactive">View all projects <ArrowRight size={16} /></Link>
+        </div>
         </div>
       </section>
 
@@ -44,7 +45,7 @@ function Index() {
             <span className="text-xs font-semibold uppercase text-metadata">02 / Space</span>
             <h2 className="mt-5 font-display text-4xl uppercase">LMKinstallations</h2>
             <p className="my-6 max-w-md text-muted-foreground">A dedicated space for installations and site-responsive work as the archive grows.</p>
-            <div className="grid aspect-video place-items-center border border-structure bg-card p-8"><span className="font-display text-2xl uppercase text-structure">Archive awaiting work</span></div>
+            <div className="relative grid aspect-video place-items-center overflow-hidden border border-structure p-8"><MountainArt seed={23} variant="sunset" mood="dusk" density={20} className="absolute inset-0" /><span className="relative bg-background/80 px-4 py-2 font-display text-2xl uppercase">Archive awaiting work</span></div>
             <Link to="/installations" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase text-interactive">Enter installations <ArrowRight size={14} /></Link>
           </div>
         </div>
@@ -53,14 +54,14 @@ function Index() {
       <section className="mx-auto max-w-screen-2xl px-5 py-28 md:px-8">
         <div className="mb-10 flex items-end justify-between"><h2 className="font-display text-3xl uppercase">Project index</h2><Link to="/projects" className="text-xs uppercase text-interactive">Full index</Link></div>
         <div className="border-t border-structure">
-          {[['001','Tattoo archive','Tattoo'],['002','Installation archive','Installation'],['003','Ongoing studies','Mixed media']].map((item) => <div key={item[0]} className="grid grid-cols-12 items-center border-b border-structure/60 py-6"><span className="col-span-2 text-xs text-muted-foreground">{item[0]}</span><span className="col-span-7 font-semibold uppercase">{item[1]}</span><span className="col-span-3 text-right text-xs uppercase text-metadata">{item[2]}</span></div>)}
+          {[['001','Tattoo archive','Tattoo'],['002','Installation archive','Installation'],['003','Ongoing studies','Mixed media']].map((item, index) => <div key={item[0]} className="grid grid-cols-12 items-center border-b border-structure/60 py-6"><span className="col-span-2 flex items-center gap-4 text-xs text-muted-foreground"><span className="hidden aspect-[3/4] w-12 overflow-hidden sm:block"><MountainArt seed={101 + index * 29} look={index + 2} density={12} /></span>{item[0]}</span><span className="col-span-7 font-semibold uppercase">{item[1]}</span><span className="col-span-3 text-right text-xs uppercase text-metadata">{item[2]}</span></div>)}
         </div>
       </section>
 
       <section className="mx-auto mb-28 max-w-screen-2xl px-5 md:px-8">
         <div className="border border-structure bg-card p-6 md:p-12">
           <div className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"><div><span className="text-xs font-bold uppercase text-commerce">Sample editions</span><h2 className="mt-3 font-display text-4xl uppercase">LMKshop</h2></div><Link to="/shop" className="text-xs uppercase text-commerce">Browse sample shop</Link></div>
-          <div className="grid gap-7 md:grid-cols-3">{sampleProducts.map((product, index) => <div key={product.id}><div className="grid aspect-[4/5] place-items-center bg-background"><span className="font-display text-5xl text-structure">{String(index + 1).padStart(2,'0')}</span></div><div className="mt-4 flex justify-between gap-4"><div><h3 className="text-sm font-semibold uppercase">{product.name}</h3><span className="text-xs text-muted-foreground">{product.kind}</span></div><span className="text-sm text-commerce">€{product.price}</span></div></div>)}</div>
+          <div className="grid gap-7 md:grid-cols-3">{sampleProducts.map((product, index) => <div key={product.id}><div className="relative grid aspect-[4/5] place-items-center overflow-hidden bg-background"><MountainArt seed={51 + index * 13} look={index + 1} density={14} className="absolute inset-0" /><span className="relative font-display text-5xl text-foreground/90">{String(index + 1).padStart(2,'0')}</span></div><div className="mt-4 flex justify-between gap-4"><div><h3 className="text-sm font-semibold uppercase">{product.name}</h3><span className="text-xs text-muted-foreground">{product.kind}</span></div><span className="text-sm text-commerce">€{product.price}</span></div></div>)}</div>
         </div>
       </section>
     </SiteShell>

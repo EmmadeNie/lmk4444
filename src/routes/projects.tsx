@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useState, type MouseEvent } from "react";
+import { MountainArt } from "@/components/mountain-art";
 import { SiteShell } from "@/components/site-shell";
 import { projects, type LmkProject } from "@/lib/lmk-data";
 
@@ -69,6 +70,14 @@ function ProjectsPage() {
           className="pointer-events-none fixed z-30 hidden aspect-[3/4] w-[clamp(15rem,24vw,23.75rem)] -translate-x-1/2 -translate-y-1/2 object-cover shadow-2xl [@media(hover:hover)]:md:block"
           style={{ left: `min(calc(100vw - 13rem), ${hover.x + 160}px)`, top: hover.y }}
         />
+      ) : hovered && hover ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed z-30 hidden aspect-[3/4] w-[clamp(15rem,24vw,23.75rem)] -translate-x-1/2 -translate-y-1/2 shadow-2xl [@media(hover:hover)]:md:block"
+          style={{ left: `min(calc(100vw - 13rem), ${hover.x + 160}px)`, top: hover.y }}
+        >
+          <MountainArt seed={Number(hovered.no) * 17} look={Number(hovered.no)} density={18} />
+        </div>
       ) : null}
     </SiteShell>
   );
@@ -85,7 +94,9 @@ function ProjectRow({ project }: { project: LmkProject }) {
             className="h-full w-full object-cover"
             loading="lazy"
           />
-        ) : null}
+        ) : (
+          <MountainArt seed={Number(project.no) * 17} look={Number(project.no)} density={10} />
+        )}
       </div>
       <h2 className="min-w-0 self-end text-2xl font-medium uppercase leading-tight tracking-[0.04em] sm:text-3xl md:self-auto lg:text-[2.5rem]">
         {project.title}
