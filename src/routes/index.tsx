@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { MountainArt } from "@/components/mountain-art";
 import { SiteShell } from "@/components/site-shell";
@@ -25,6 +26,8 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const [aboutOpen, setAboutOpen] = useState(false);
+
   return (
     <SiteShell>
       <section className="relative isolate overflow-hidden border-b border-structure/60">
@@ -54,41 +57,54 @@ function Index() {
         </div>
       </section>
 
-      <section id="about" className="mx-auto max-w-screen-2xl px-5 py-16 md:px-8 md:py-28">
-        <div className="grid grid-cols-12 gap-y-10 md:gap-x-8">
-          <div className="col-span-12 md:col-span-5 lg:col-span-4">
-            <div className="relative aspect-[4/5] overflow-hidden border border-structure">
-              <img
-                src={about.portrait.src}
-                alt={about.portrait.alt}
-                className="absolute inset-0 h-full w-full object-cover object-[62%_50%]"
-              />
-            </div>
+      <section id="about" className="group relative overflow-hidden border-b border-structure/60">
+        <img src={about.portrait.src} alt={about.portrait.alt} className="block h-auto w-full" />
+
+        <div
+          className={`px-5 pb-6 pt-8 transition-all duration-500 md:absolute md:bottom-0 md:inset-x-0 md:bg-gradient-to-t md:from-background/90 md:to-transparent md:p-8 md:pt-24 md:group-hover:-translate-x-8 md:group-hover:opacity-0 lg:p-12 lg:pt-32 ${aboutOpen ? "md:-translate-x-8 md:opacity-0" : ""}`}
+        >
+          <span className="text-xs font-semibold uppercase text-discipline">{about.label}</span>
+          <h2 className="mt-4 font-display text-4xl uppercase md:text-5xl">{about.heading}</h2>
+          <button
+            type="button"
+            onClick={() => setAboutOpen((open) => !open)}
+            aria-expanded={aboutOpen}
+            aria-controls="about-panel"
+            className="mt-6 inline-flex items-center gap-3 bg-discipline px-4 py-3 text-sm font-semibold uppercase text-primary-foreground transition-colors hover:bg-interactive"
+          >
+            {aboutOpen ? "Read less" : "Read more"}{" "}
+            <ArrowRight
+              size={16}
+              className={`transition-transform ${aboutOpen ? "-rotate-90 md:rotate-180" : "rotate-90 md:rotate-0"}`}
+            />
+          </button>
+        </div>
+
+        <div
+          id="about-panel"
+          className={`${aboutOpen ? "block" : "hidden"} px-5 pb-12 md:absolute md:inset-y-0 md:right-0 md:flex md:w-1/2 md:flex-col md:justify-center md:overflow-y-auto md:border-l md:border-structure/60 md:bg-background/90 md:p-10 md:backdrop-blur-sm md:transition-transform md:duration-500 md:group-hover:translate-x-0 lg:w-[42%] lg:p-14 ${aboutOpen ? "md:translate-x-0" : "md:translate-x-full"}`}
+        >
+          <span className="hidden text-xs font-semibold uppercase text-discipline md:block">
+            {about.label}
+          </span>
+          <h3 className="mt-4 hidden font-display text-3xl uppercase md:block lg:text-4xl">
+            {about.heading}
+          </h3>
+          <div className="space-y-5 text-lg leading-relaxed text-muted-foreground md:mt-6">
+            {about.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
-          <div className="col-span-12 flex flex-col justify-center md:col-span-7 md:col-start-7 lg:col-span-6 lg:col-start-6">
-            <span className="text-xs font-semibold uppercase text-discipline">{about.label}</span>
-            <h2 className="mt-5 font-display text-4xl uppercase md:text-5xl">{about.heading}</h2>
-            <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
-              {about.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-            <dl className="mt-10 border-t border-structure">
-              {about.facts.map(([term, detail]) => (
-                <div
-                  key={term}
-                  className="grid grid-cols-12 gap-4 border-b border-structure/60 py-4"
-                >
-                  <dt className="col-span-5 text-xs uppercase text-metadata sm:col-span-4">
-                    {term}
-                  </dt>
-                  <dd className="col-span-7 text-sm font-semibold uppercase sm:col-span-8">
-                    {detail}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          <dl className="mt-8 border-t border-structure">
+            {about.facts.map(([term, detail]) => (
+              <div key={term} className="grid grid-cols-12 gap-4 border-b border-structure/60 py-4">
+                <dt className="col-span-5 text-xs uppercase text-metadata sm:col-span-4">{term}</dt>
+                <dd className="col-span-7 text-sm font-semibold uppercase sm:col-span-8">
+                  {detail}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
     </SiteShell>
