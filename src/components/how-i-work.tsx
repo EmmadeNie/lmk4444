@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { MountainArt } from "@/components/mountain-art";
 import { tattooProcess } from "@/lib/lmk-data";
 
@@ -10,18 +11,21 @@ type ProcessContent = {
 
 /**
  * Numbered overview block: by default how LMK works as a tattoo artist, or any other
- * `content` with the same shape. Two looks: over the mountain art (closing the tattoo
- * gallery) or on plain black. With `overlap`, the section starts over the bottom of the
- * banner above it and scrolls over it (tablet and up; pair with a pinned banner).
+ * `content` with the same shape. Two looks: over the mountain art or on plain black.
+ * With `overlap`, the section starts over the bottom of the banner above it and
+ * scrolls over it (tablet and up; pair with a pinned banner). `children` render
+ * under the intro.
  */
 export function HowIWork({
   variant = "mountain",
   overlap = false,
   content = tattooProcess,
+  children,
 }: {
   variant?: "mountain" | "black";
   overlap?: boolean;
   content?: ProcessContent;
+  children?: ReactNode;
 }) {
   return (
     <section
@@ -44,6 +48,7 @@ export function HowIWork({
           <p className="mt-8 max-w-md text-lg leading-relaxed text-muted-foreground">
             {content.intro}
           </p>
+          {children}
         </div>
         <ol className="col-span-12 border-t border-structure/60 lg:col-span-6 lg:col-start-7">
           {content.steps.map((step, index) => (
