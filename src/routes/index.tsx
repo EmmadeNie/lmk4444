@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AboutBanner } from "@/components/about-banner";
-import { HowIWork } from "@/components/how-i-work";
 import { SiteShell } from "@/components/site-shell";
-import { practice } from "@/lib/lmk-data";
+import { WhatIDo } from "@/components/what-i-do";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,7 +27,7 @@ function Index() {
   return (
     <SiteShell>
       <AboutBanner headingLevel="h1" fitScreen overlapped pinned />
-      <HowIWork variant="black" overlap content={practice} />
+      <WhatIDo />
     </SiteShell>
   );
 }
