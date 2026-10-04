@@ -46,8 +46,8 @@ export function InstallationList({ stickyTop }: { stickyTop?: RefObject<HTMLElem
         // -1 at the top of that space, 0 in the middle, 1 at the bottom of the screen.
         const offset = Math.max(-1.4, Math.min(1.4, (rect.top + rect.height / 2 - middle) / half));
         const scale = 1 - 0.35 * Math.min(Math.abs(offset), 1);
-        // Faded out by the time it reaches the intro.
-        const opacity = offset < 0 ? Math.max(0, 1 - Math.max(0, -offset - 0.3) / 0.55) : 1;
+        // Stays fully visible until just under the intro, then fades out gradually.
+        const opacity = offset < 0 ? Math.max(0, 1 - Math.max(0, -offset - 0.55) / 0.5) : 1;
         // Pull each box back against the scroll, so it moves at about two thirds of the page speed.
         box.style.transform = `translateY(${-offset * half * 0.35}px) scale(${scale})`;
         box.style.opacity = String(opacity);
