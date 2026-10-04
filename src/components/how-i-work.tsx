@@ -1,25 +1,31 @@
 import { MountainArt } from "@/components/mountain-art";
-import { useScrollProgress } from "@/hooks/use-scroll-progress";
 import { tattooProcess } from "@/lib/lmk-data";
 
+type ProcessContent = {
+  label: string;
+  heading: string;
+  intro: string;
+  steps: readonly { title: string; text: string }[];
+};
+
 /**
- * How LMK works as a tattoo artist. Two looks: over the mountain art (closing the
- * tattoo gallery) or on plain black. With `overlap`, the section slides up over the
- * banner above it as you scroll (tablet and up).
+ * Numbered overview block: by default how LMK works as a tattoo artist, or any other
+ * `content` with the same shape. Two looks: over the mountain art (closing the tattoo
+ * gallery) or on plain black. With `overlap`, the section starts over the bottom of the
+ * banner above it and scrolls over it (tablet and up; pair with a pinned banner).
  */
 export function HowIWork({
   variant = "mountain",
   overlap = false,
+  content = tattooProcess,
 }: {
   variant?: "mountain" | "black";
   overlap?: boolean;
+  content?: ProcessContent;
 }) {
-  const ref = useScrollProgress<HTMLElement>("--how-p");
-
   return (
     <section
-      ref={ref}
-      className={`relative isolate overflow-hidden border-y border-structure/60 ${variant === "black" ? "bg-background" : ""} ${overlap ? "z-10 md:-mt-32 md:[transform:translate3d(0,max(0rem,calc(var(--how-p,0)*-8rem)),0)] md:will-change-transform" : ""}`}
+      className={`relative isolate overflow-hidden border-y border-structure/60 ${variant === "black" ? "bg-background" : ""} ${overlap ? "z-10 md:-mt-32" : ""}`}
     >
       {variant === "mountain" ? (
         <>
@@ -30,17 +36,17 @@ export function HowIWork({
       <div className="mx-auto grid min-h-[70svh] max-w-screen-2xl grid-cols-12 gap-x-4 gap-y-12 px-5 py-20 md:min-h-[75vh] md:items-center md:px-8 md:py-28">
         <div className="col-span-12 lg:col-span-5">
           <span className="mb-5 block text-xs font-semibold uppercase text-metadata">
-            {tattooProcess.label}
+            {content.label}
           </span>
           <h2 className="break-words font-display text-5xl uppercase leading-[0.92] lg:text-6xl">
-            {tattooProcess.heading}
+            {content.heading}
           </h2>
           <p className="mt-8 max-w-md text-lg leading-relaxed text-muted-foreground">
-            {tattooProcess.intro}
+            {content.intro}
           </p>
         </div>
         <ol className="col-span-12 border-t border-structure/60 lg:col-span-6 lg:col-start-7">
-          {tattooProcess.steps.map((step, index) => (
+          {content.steps.map((step, index) => (
             <li
               key={step.title}
               className="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-b border-structure/60 py-7"

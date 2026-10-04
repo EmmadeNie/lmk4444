@@ -10,12 +10,15 @@ export function AboutBanner({
   headingLevel = "h2",
   fitScreen = false,
   overlapped = false,
+  pinned = false,
 }: {
   headingLevel?: "h1" | "h2";
   /** On tablet and up, crop the photo to the screen height so the whole banner shows on load. */
   fitScreen?: boolean;
   /** Lift the bottom content clear of a section that slides up over the banner. */
   overlapped?: boolean;
+  /** On tablet and up, hold the photo still in one place while the next sections scroll over it. */
+  pinned?: boolean;
 }) {
   const ref = useScrollProgress<HTMLElement>("--about-p");
   const Heading = headingLevel;
@@ -24,21 +27,29 @@ export function AboutBanner({
     <section
       ref={ref}
       tabIndex={0}
-      className="group relative overflow-hidden border-b border-structure/60 outline-none"
+      className={`group relative overflow-hidden border-b border-structure/60 outline-none ${pinned ? "md:sticky md:top-20" : ""}`}
     >
       <div className={`overflow-hidden ${fitScreen ? "md:h-[calc(100svh-5rem)]" : ""}`}>
         <img
           src={about.portrait.src}
           alt={about.portrait.alt}
-          className={`block h-auto w-full scale-[1.15] will-change-transform ${fitScreen ? "md:h-full md:object-cover" : ""}`}
-          style={{ transform: "translate3d(0, calc(var(--about-p, 0) * 6%), 0)" }}
+          className={`block h-auto w-full ${pinned ? "" : "scale-[1.15] will-change-transform"} ${fitScreen ? "md:h-full md:object-cover" : ""}`}
+          style={
+            pinned ? undefined : { transform: "translate3d(0, calc(var(--about-p, 0) * 6%), 0)" }
+          }
         />
       </div>
 
       <div
         className={`px-5 pb-6 pt-8 transition-all duration-500 md:absolute md:inset-x-0 md:bottom-0 md:bg-gradient-to-t md:from-background/90 md:to-transparent md:p-8 md:pb-16 md:pt-24 lg:p-12 lg:pb-20 lg:pt-32 ${overlapped ? "md:pb-40 lg:pb-44" : ""}`}
       >
-        <div className="md:[transform:translate3d(0,calc(var(--about-p,0)*-2.5rem),0)] md:will-change-transform">
+        <div
+          className={
+            pinned
+              ? undefined
+              : "md:[transform:translate3d(0,calc(var(--about-p,0)*-2.5rem),0)] md:will-change-transform"
+          }
+        >
           <span className="text-xs font-semibold uppercase text-discipline">{about.label}</span>
           <Heading className="mt-4 font-display text-4xl uppercase md:text-5xl">
             {about.heading}
