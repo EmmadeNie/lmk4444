@@ -59,3 +59,23 @@ export const about = {
     ["Contact", "hello@example.com"],
   ],
 } as const;
+
+export const tattooProcess = {
+  label: "How I work",
+  heading: "Certified tattoo artist",
+  intro: "Every piece is done with care, safety and hygiene first.",
+  steps: [
+    {
+      title: "My designs",
+      text: "Choose one of my own designs, ready to be placed on your skin.",
+    },
+    {
+      title: "Made for you",
+      text: "Or I draw something new, tailored to what you have in mind. Already know what you want? Bring your references.",
+    },
+    {
+      title: "Price on request",
+      text: "Every tattoo is different, so we agree on the price together.",
+    },
+  ],
+} as const;

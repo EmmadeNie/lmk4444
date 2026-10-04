@@ -27,7 +27,7 @@ export function TattooGallery() {
       </div>
       <div ref={railRef} className="tattoo-rail -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:-mx-8 md:px-8" aria-label="Tattoo gallery">
         {tattoos.map((tattoo) => (
-          <Button key={tattoo.id} variant="ghost" className="group relative block h-auto min-h-0 w-[78vw] max-w-none shrink-0 snap-center overflow-hidden rounded-md p-0 text-left normal-case sm:w-[42vw] lg:w-[23vw]" onClick={() => setSelected(tattoo)} aria-label={`Open ${tattoo.category} tattoo ${tattoo.id}`}>
+          <Button key={tattoo.id} variant="ghost" className="group relative block h-auto min-h-0 w-[64vw] max-w-none shrink-0 snap-center overflow-hidden rounded-md p-0 text-left normal-case sm:w-[34vw] lg:w-[18vw]" onClick={() => setSelected(tattoo)} aria-label={`Open ${tattoo.category} tattoo ${tattoo.id}`}>
             <div className="aspect-[4/5] overflow-hidden bg-structure/15">
               <img src={tattoo.src} alt={tattoo.alt} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]" />
             </div>
