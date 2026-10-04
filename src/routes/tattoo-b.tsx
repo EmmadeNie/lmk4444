@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AboutBanner } from "@/components/about-banner";
 import { MountainArt } from "@/components/mountain-art";
 import { SiteShell } from "@/components/site-shell";
 import { TattooGallery } from "@/components/tattoo-gallery";
@@ -26,7 +25,6 @@ function TattooPageB() {
           <TattooGallery />
         </div>
       </section>
-      <AboutBanner />
     </SiteShell>
   );
 }
