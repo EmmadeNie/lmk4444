@@ -1,4 +1,5 @@
 import aboutPortrait from "@/assets/lmk-about-portrait.jpg";
+import artBanner from "@/assets/lmk-art-banner.jpg";
 import tattoo1 from "@/assets/lmk-tattoo-1.jpeg";
 import tattoo2 from "@/assets/lmk-tattoo-2.jpeg";
 import tattoo3 from "@/assets/lmk-tattoo-3.jpeg";
@@ -9,6 +10,7 @@ import tattoo7 from "@/assets/lmk-tattoo-7.jpeg";
 import tattoo8 from "@/assets/lmk-tattoo-8.jpeg";
 import tattoo9 from "@/assets/lmk-tattoo-9.jpeg";
 import tattoo10 from "@/assets/lmk-tattoo-10.jpeg";
+import type { GalleryWork } from "@/components/work-gallery";
 
 export type TattooCategory = "Geometric" | "Typography" | "Figurative" | "Botanical" | "Blackwork";
 
@@ -25,11 +27,47 @@ export const tattoos = [
   { id: "T10", src: tattoo10, category: "Blackwork" as const, alt: "Geometric blackwork armband tattoo" },
 ] as const;
 
+// Placeholder artworks: no photos yet, so the Art gallery shows mountain art until real works are added.
+// To add an artwork, import its image like the tattoos above and set `src`.
+export const artworks: readonly GalleryWork[] = [
+  { id: "A01", category: "Painting", alt: "Placeholder for artwork A01" },
+  { id: "A02", category: "Drawing", alt: "Placeholder for artwork A02" },
+  { id: "A03", category: "Painting", alt: "Placeholder for artwork A03" },
+  { id: "A04", category: "Print", alt: "Placeholder for artwork A04" },
+  { id: "A05", category: "Mixed media", alt: "Placeholder for artwork A05" },
+  { id: "A06", category: "Drawing", alt: "Placeholder for artwork A06" },
+  { id: "A07", category: "Painting", alt: "Placeholder for artwork A07" },
+  { id: "A08", category: "Study", alt: "Placeholder for artwork A08" },
+  { id: "A09", category: "Print", alt: "Placeholder for artwork A09" },
+  { id: "A10", category: "Mixed media", alt: "Placeholder for artwork A10" },
+];
+
 export const sampleProducts = [
   { id: "S01", name: "Studio print 01", kind: "Archival print · sample", price: 80 },
   { id: "S02", name: "Object study 01", kind: "Small edition · sample", price: 140 },
   { id: "S03", name: "Studio garment 01", kind: "Cotton · sample", price: 95 },
 ];
+export type Installation = {
+  id: string;
+  title: string;
+  /** Short line under the title in the preview. Placeholder until the real text is supplied. */
+  caption: string;
+  /** Number of placeholder images in the preview, until real photos are supplied. */
+  images: number;
+  /** Shows a video placeholder in the preview. */
+  video?: boolean;
+};
+
+export const installations: readonly Installation[] = [
+  { id: "podium-loveland", title: "Podium Loveland", caption: "Stage installation · placeholder text", images: 4 },
+  { id: "projection-mapping-collective", title: "Projection mapping Collective", caption: "Projection mapping · placeholder text", images: 3, video: true },
+  // Placeholder examples so the scroll can be judged; replace with real installations.
+  { id: "example-light-room", title: "Light room", caption: "Example installation · placeholder", images: 3 },
+  { id: "example-mountain-pavilion", title: "Mountain pavilion", caption: "Example installation · placeholder", images: 4 },
+  { id: "example-garden-shrine", title: "Garden shrine", caption: "Example installation · placeholder", images: 2 },
+  { id: "example-night-market", title: "Night market wall", caption: "Example installation · placeholder", images: 3, video: true },
+];
+
 export type LmkProject = {
   no: string;
   title: string;
@@ -107,6 +145,37 @@ export const practice = {
     {
       title: "Installations",
       text: "Spatial work that turns a room into an experience, from small interventions to large installations.",
+    },
+  ],
+} as const;
+
+/** Art page intro: how LMK works as an artist. Placeholder copy, to be refined with LMK. */
+export const artProcess = {
+  banner: { src: artBanner, alt: "LMK holding a bundle of paint brushes in yellow light" },
+  label: "How I work",
+  heading: "Art comes first",
+  intro:
+    "Drawing, painting and designing are where everything I make begins. I work from intuition, nature and the stories around me, and let each piece find its own form.",
+  steps: [
+    {
+      title: "Sketchbook",
+      text: "Every work starts on paper: quick lines, studies and ideas collected along the way.",
+    },
+    {
+      title: "Painting",
+      text: "Colour, layers and texture. I work on canvas, paper and whatever surface the idea asks for.",
+    },
+    {
+      title: "Mixed media",
+      text: "Prints, collage and found materials. I like to cross techniques and see what happens.",
+    },
+    {
+      title: "Commissions",
+      text: "Want a piece for your home or space? Tell me what you have in mind and I'll make something just for you.",
+    },
+    {
+      title: "Price on request",
+      text: "Original works and commissions are priced individually. Ask me about available pieces.",
     },
   ],
 } as const;

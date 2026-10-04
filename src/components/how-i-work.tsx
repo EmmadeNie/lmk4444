@@ -11,7 +11,8 @@ type ProcessContent = {
 
 /**
  * Numbered overview block: by default how LMK works as a tattoo artist, or any other
- * `content` with the same shape. Two looks: over the mountain art or on plain black.
+ * `content` with the same shape. Looks: over the mountain art, on plain black, or
+ * `bare` (no background of its own, for a page that pins the art behind it).
  * With `overlap`, the section starts over the bottom of the banner above it and
  * scrolls over it (tablet and up; pair with a pinned banner). `children` render
  * under the intro.
@@ -22,7 +23,7 @@ export function HowIWork({
   content = tattooProcess,
   children,
 }: {
-  variant?: "mountain" | "black";
+  variant?: "mountain" | "black" | "bare";
   overlap?: boolean;
   content?: ProcessContent;
   children?: ReactNode;

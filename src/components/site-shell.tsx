@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, ShoppingBag, X } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
 const links = [
+  { to: "/artwork" as const, label: "Artwork" },
   { to: "/tattoo" as const, label: "Tattoo" },
   { to: "/installations" as const, label: "Installations" },
   { to: "/projects" as const, label: "Projects" },
@@ -19,12 +20,17 @@ export function LmkLogo({ suffix }: { suffix?: string | undefined }) {
   );
 }
 
-export function SiteShell({ children, suffix, cartCount = 0 }: { children: ReactNode; suffix?: string; cartCount?: number }) {
+/**
+ * `background` lets a page swap the flat background for its own, such as a pattern. It stays put
+ * behind the page (and fills the header bar) while the content scrolls over it.
+ */
+export function SiteShell({ children, suffix, cartCount = 0, background }: { children: ReactNode; suffix?: string; cartCount?: number; background?: CSSProperties }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-structure/55 bg-background/90 backdrop-blur-md">
+    <div className={background ? "relative isolate min-h-screen text-foreground" : "min-h-screen bg-background text-foreground"}>
+      {background ? <div aria-hidden="true" className="fixed inset-0 -z-10" style={background} /> : null}
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-structure/55 bg-background/90 backdrop-blur-md" style={background}>
         <div className="mx-auto flex h-20 max-w-screen-2xl items-center justify-between px-5 md:px-8">
           <Link to="/" aria-label="LMK home" onClick={() => setOpen(false)}><LmkLogo suffix={suffix} /></Link>
           <nav className="hidden items-center gap-8 md:flex" aria-label="Primary navigation">
@@ -52,7 +58,7 @@ export function SiteShell({ children, suffix, cartCount = 0 }: { children: React
       <footer className="border-t border-structure/60 px-5 py-10 md:px-8">
         <div className="mx-auto flex max-w-screen-2xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <LmkLogo />
-          <p className="max-w-sm text-xs uppercase text-muted-foreground">Tattoo · Installations · Projects · Editions</p>
+          <p className="max-w-sm text-xs uppercase text-muted-foreground">Artwork · Tattoo · Installations · Projects · Editions</p>
           <span className="text-xs text-metadata">LMK © 2026</span>
         </div>
       </footer>
