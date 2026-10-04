@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown } from "lucide-react";
 import type { MouseEvent } from "react";
 import { HowIWork } from "@/components/how-i-work";
-import { MountainArt } from "@/components/mountain-art";
 import { SiteShell } from "@/components/site-shell";
 import { WorkGallery } from "@/components/work-gallery";
 import { Button } from "@/components/ui/button";
@@ -45,17 +44,15 @@ function ArtPage() {
           <h1 className="mt-4 font-display text-4xl uppercase md:text-5xl">Art</h1>
         </div>
       </section>
-      <HowIWork overlap content={artProcess}>
+      <HowIWork variant="black" overlap content={artProcess}>
         <Button asChild variant="outline" className="mt-10">
           <a href="#gallery" onClick={scrollToGallery}>
             Gallery <ArrowDown size={17} />
           </a>
         </Button>
       </HowIWork>
-      {/* Mountain art background; opaque so the gallery covers the pinned banner as it scrolls up. */}
-      <div className="relative isolate z-10 overflow-hidden bg-background">
-        <MountainArt seed={11} stripes density={34} className="absolute inset-0 -z-20" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/40 via-background/70 to-background" />
+      {/* Solid background so the gallery covers the pinned banner as it scrolls up. */}
+      <div className="relative z-10 bg-background">
         <section
           id="gallery"
           className="mx-auto max-w-screen-2xl scroll-mt-20 overflow-hidden px-5 pb-28 pt-16 md:px-8 md:pt-24"
