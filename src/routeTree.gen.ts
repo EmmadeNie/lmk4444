@@ -14,6 +14,7 @@ import { Route as InstallationsRouteImport } from './routes/installations'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as TattooRouteImport } from './routes/tattoo'
+import { Route as TattooBRouteImport } from './routes/tattoo-b'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const TattooRoute = TattooRouteImport.update({
   path: '/tattoo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TattooBRoute = TattooBRouteImport.update({
+  id: '/tattoo-b',
+  path: '/tattoo-b',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/projects': typeof ProjectsRoute
   '/shop': typeof ShopRoute
   '/tattoo': typeof TattooRoute
+  '/tattoo-b': typeof TattooBRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/projects': typeof ProjectsRoute
   '/shop': typeof ShopRoute
   '/tattoo': typeof TattooRoute
+  '/tattoo-b': typeof TattooBRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,22 @@ export interface FileRoutesById {
   '/projects': typeof ProjectsRoute
   '/shop': typeof ShopRoute
   '/tattoo': typeof TattooRoute
+  '/tattoo-b': typeof TattooBRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/installations' | '/projects' | '/shop' | '/tattoo'
+  fullPaths:
+    '/' | '/installations' | '/projects' | '/shop' | '/tattoo' | '/tattoo-b'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/installations' | '/projects' | '/shop' | '/tattoo'
-  id: '__root__' | '/' | '/installations' | '/projects' | '/shop' | '/tattoo'
+  to: '/' | '/installations' | '/projects' | '/shop' | '/tattoo' | '/tattoo-b'
+  id:
+    | '__root__'
+    | '/'
+    | '/installations'
+    | '/projects'
+    | '/shop'
+    | '/tattoo'
+    | '/tattoo-b'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +94,7 @@ export interface RootRouteChildren {
   ProjectsRoute: typeof ProjectsRoute
   ShopRoute: typeof ShopRoute
   TattooRoute: typeof TattooRoute
+  TattooBRoute: typeof TattooBRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +134,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TattooRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tattoo-b': {
+      id: '/tattoo-b'
+      path: '/tattoo-b'
+      fullPath: '/tattoo-b'
+      preLoaderRoute: typeof TattooBRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +150,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsRoute: ProjectsRoute,
   ShopRoute: ShopRoute,
   TattooRoute: TattooRoute,
+  TattooBRoute: TattooBRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
