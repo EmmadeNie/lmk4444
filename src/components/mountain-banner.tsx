@@ -1,26 +1,40 @@
 import { MountainArt } from "@/components/mountain-art";
+import { tattooProcess } from "@/lib/lmk-data";
 
-/** The original homepage hero art and statement, used as a closing band on gallery pages. */
+/** The original homepage hero art, closing the tattoo gallery with how LMK works. */
 export function MountainBanner() {
   return (
     <section className="relative isolate overflow-hidden border-y border-structure/60">
       <MountainArt seed={7} stripes density={34} className="absolute inset-0 -z-20" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/75 to-background/10 md:bg-gradient-to-r md:from-background/90 md:via-background/55 md:to-transparent" />
-      <div className="mx-auto grid min-h-[70svh] max-w-screen-2xl grid-cols-12 gap-4 px-5 pb-12 pt-10 md:min-h-[75vh] md:px-8 md:pb-24 md:pt-14">
-        <div className="col-span-12 flex flex-col justify-end py-6 md:col-span-7 md:justify-center md:py-12 lg:col-span-6">
-          <span className="mb-5 text-xs font-semibold uppercase text-metadata">
-            LMK / Interdisciplinary artist
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/80 to-background/30 md:bg-gradient-to-r md:from-background/90 md:via-background/70 md:to-background/20" />
+      <div className="mx-auto grid min-h-[70svh] max-w-screen-2xl grid-cols-12 gap-x-4 gap-y-12 px-5 py-20 md:min-h-[75vh] md:items-center md:px-8 md:py-28">
+        <div className="col-span-12 lg:col-span-5">
+          <span className="mb-5 block text-xs font-semibold uppercase text-metadata">
+            {tattooProcess.label}
           </span>
-          <h2 className="break-words font-display text-5xl uppercase leading-[0.92] sm:text-5xl lg:text-6xl">
-            Discipline
-            <br />
-            as <span className="text-discipline">constraint</span>
+          <h2 className="break-words font-display text-5xl uppercase leading-[0.92] lg:text-6xl">
+            {tattooProcess.heading}
           </h2>
           <p className="mt-8 max-w-md text-lg leading-relaxed text-muted-foreground">
-            A practice moving between permanent lines, spatial work, independent projects, and
-            limited objects.
+            {tattooProcess.intro}
           </p>
         </div>
+        <ol className="col-span-12 border-t border-structure/60 lg:col-span-6 lg:col-start-7">
+          {tattooProcess.steps.map((step, index) => (
+            <li
+              key={step.title}
+              className="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-b border-structure/60 py-7"
+            >
+              <span className="pt-1 text-xs font-semibold text-discipline tabular-nums">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 className="text-sm font-semibold uppercase tracking-wide">{step.title}</h3>
+                <p className="mt-2 max-w-md leading-relaxed text-muted-foreground">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
