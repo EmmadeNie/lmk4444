@@ -97,32 +97,24 @@ function Index() {
           />
         </div>
 
-        <div className="px-5 pb-6 pt-8 transition-all duration-500 md:absolute md:inset-x-0 md:bottom-0 md:bg-gradient-to-t md:from-background/90 md:to-transparent md:p-8 md:pt-24 md:group-hover:-translate-x-8 md:group-hover:opacity-0 md:group-focus:-translate-x-8 md:group-focus:opacity-0 lg:p-12 lg:pt-32">
+        <div className="px-5 pb-6 pt-8 transition-all duration-500 md:absolute md:inset-x-0 md:bottom-0 md:bg-gradient-to-t md:from-background/90 md:to-transparent md:p-8 md:pt-24 lg:p-12 lg:pt-32">
           <div className="md:[transform:translate3d(0,calc(var(--about-p,0)*-4rem),0)] md:will-change-transform">
             <span className="text-xs font-semibold uppercase text-discipline">{about.label}</span>
             <h2 className="mt-4 font-display text-4xl uppercase md:text-5xl">{about.heading}</h2>
           </div>
         </div>
 
-        <div className="px-5 pb-12 md:absolute md:inset-y-0 md:right-0 md:flex md:w-1/2 md:translate-x-full md:flex-col md:justify-center md:overflow-y-auto md:border-l md:border-structure/60 md:bg-background/90 md:p-10 md:backdrop-blur-sm md:transition-transform md:duration-500 md:group-hover:translate-x-0 md:group-focus:translate-x-0 lg:w-[42%] lg:p-14">
-          <span className="hidden text-xs font-semibold uppercase text-discipline md:block">
-            {about.label}
-          </span>
-          <h3 className="mt-4 hidden font-display text-3xl uppercase md:block lg:text-4xl">
-            {about.heading}
-          </h3>
-          <div className="space-y-5 text-lg leading-relaxed text-muted-foreground md:mt-6">
+        <div className="px-5 pb-14 md:pointer-events-none md:absolute md:bottom-10 md:right-10 md:max-h-[calc(100%-5rem)] md:w-[22rem] md:translate-y-16 md:overflow-y-auto md:border md:border-structure/60 md:bg-background/85 md:p-10 md:opacity-0 md:backdrop-blur-md md:transition-all md:duration-700 md:ease-out md:group-hover:pointer-events-auto md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus:translate-y-0 md:group-focus:opacity-100 lg:bottom-16 lg:right-16 lg:w-[26rem] lg:p-12">
+          <div className="space-y-6 text-base leading-loose text-muted-foreground">
             {about.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <dl className="mt-8 border-t border-structure">
+          <dl className="mt-10 space-y-5">
             {about.facts.map(([term, detail]) => (
-              <div key={term} className="grid grid-cols-12 gap-4 border-b border-structure/60 py-4">
-                <dt className="col-span-5 text-xs uppercase text-metadata sm:col-span-4">{term}</dt>
-                <dd className="col-span-7 text-sm font-semibold uppercase sm:col-span-8">
-                  {detail}
-                </dd>
+              <div key={term}>
+                <dt className="text-xs uppercase text-metadata">{term}</dt>
+                <dd className="mt-1 text-sm font-semibold uppercase">{detail}</dd>
               </div>
             ))}
           </dl>
