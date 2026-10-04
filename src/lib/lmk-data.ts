@@ -29,3 +29,17 @@ export const sampleProducts = [
   { id: "S02", name: "Object study 01", kind: "Small edition · sample", price: 140 },
   { id: "S03", name: "Studio garment 01", kind: "Cotton · sample", price: 95 },
 ];
+export type LmkProject = {
+  no: string;
+  title: string;
+  tags: readonly string[];
+  status: string;
+  to?: "/tattoo" | "/installations";
+  image?: { src: string; alt: string };
+};
+
+export const projects: readonly LmkProject[] = [
+  { no: "001", title: "Tattoo archive", tags: ["Tattoo", "Fine line"], status: "10 works", to: "/tattoo", image: { src: tattoos[7].src, alt: tattoos[7].alt } },
+  { no: "002", title: "Installation archive", tags: ["Installation", "Spatial"], status: "Open archive", to: "/installations" },
+  { no: "003", title: "Independent studies", tags: ["Mixed media"], status: "Ongoing" },
+];
