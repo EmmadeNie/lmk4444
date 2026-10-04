@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown } from "lucide-react";
-import type { MouseEvent } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 import { HowIWork } from "@/components/how-i-work";
 import { MountainArt } from "@/components/mountain-art";
 import { SiteShell } from "@/components/site-shell";
@@ -26,6 +26,7 @@ export const Route = createFileRoute("/tattoo")({
 });
 
 function TattooPage() {
+  const pinnedRef = usePinnedTop<HTMLDivElement>();
   const scrollToGallery = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     document.getElementById("gallery")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -33,21 +34,18 @@ function TattooPage() {
 
   return (
     <SiteShell suffix="tattoo">
-      {/* The mountain art stays put under the header while How I work and the gallery scroll over it. */}
-      <div
-        aria-hidden
-        className="sticky top-20 -mb-[calc(100svh-5rem)] h-[calc(100svh-5rem)] overflow-hidden"
-      >
-        <MountainArt seed={7} stripes density={34} className="absolute inset-0" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/30 md:bg-gradient-to-r md:from-background/90 md:via-background/70 md:to-background/20" />
+      {/* The mountain art and How I work stay put while the gallery scrolls over them. */}
+      <div ref={pinnedRef} className="sticky top-20 isolate overflow-hidden">
+        <MountainArt seed={7} stripes density={34} className="absolute inset-0 -z-20" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/80 to-background/30 md:bg-gradient-to-r md:from-background/90 md:via-background/70 md:to-background/20" />
+        <HowIWork variant="bare">
+          <Button asChild variant="outline" className="mt-10">
+            <a href="#gallery" onClick={scrollToGallery}>
+              Gallery <ArrowDown size={17} />
+            </a>
+          </Button>
+        </HowIWork>
       </div>
-      <HowIWork variant="bare">
-        <Button asChild variant="outline" className="mt-10">
-          <a href="#gallery" onClick={scrollToGallery}>
-            Gallery <ArrowDown size={17} />
-          </a>
-        </Button>
-      </HowIWork>
       {/* Solid background so the gallery covers the pinned art as it scrolls up. */}
       <div className="relative z-10 bg-background">
         <section
@@ -59,4 +57,31 @@ function TattooPage() {
       </div>
     </SiteShell>
   );
+}
+
+/**
+ * Sticky offset for a block that can be taller than the screen: it pins under the header
+ * when it fits, otherwise it scrolls until its bottom edge is in view and pins there.
+ */
+function usePinnedTop<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => {
+      const header = 80;
+      el.style.top = `${Math.min(header, window.innerHeight - el.offsetHeight)}px`;
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return ref;
 }
