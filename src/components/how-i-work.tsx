@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { MountainArt } from "@/components/mountain-art";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
 import { tattooProcess } from "@/lib/lmk-data";
@@ -5,14 +6,16 @@ import { tattooProcess } from "@/lib/lmk-data";
 /**
  * How LMK works as a tattoo artist. Two looks: over the mountain art (closing the
  * tattoo gallery) or on plain black. With `overlap`, the section slides up over the
- * banner above it as you scroll (tablet and up).
+ * banner above it as you scroll (tablet and up). `children` render under the intro.
  */
 export function HowIWork({
   variant = "mountain",
   overlap = false,
+  children,
 }: {
   variant?: "mountain" | "black";
   overlap?: boolean;
+  children?: ReactNode;
 }) {
   const ref = useScrollProgress<HTMLElement>("--how-p");
 
@@ -38,6 +41,7 @@ export function HowIWork({
           <p className="mt-8 max-w-md text-lg leading-relaxed text-muted-foreground">
             {tattooProcess.intro}
           </p>
+          {children}
         </div>
         <ol className="col-span-12 border-t border-structure/60 lg:col-span-6 lg:col-start-7">
           {tattooProcess.steps.map((step, index) => (
