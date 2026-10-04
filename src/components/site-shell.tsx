@@ -10,7 +10,7 @@ const links = [
   { to: "/shop" as const, label: "Shop" },
 ];
 
-export function LmkLogo({ suffix }: { suffix?: string }) {
+export function LmkLogo({ suffix }: { suffix?: string | undefined }) {
   return (
     <span className="flex items-baseline font-display text-xl uppercase leading-none">
       <span className="border-b-2 border-current">LMK</span>
