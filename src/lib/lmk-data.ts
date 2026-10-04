@@ -22,7 +22,7 @@ export const tattoos = [
   { id: "T08", src: tattoo8.url, category: "Botanical" as const, alt: "Large fine-line botanical back tattoo" },
   { id: "T09", src: tattoo9.url, category: "Figurative" as const, alt: "Abstract falling figures tattoo" },
   { id: "T10", src: tattoo10.url, category: "Blackwork" as const, alt: "Geometric blackwork armband tattoo" },
-];
+] as const;
 
 export const sampleProducts = [
   { id: "S01", name: "Studio print 01", kind: "Archival print · sample", price: 80 },
