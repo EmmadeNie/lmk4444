@@ -9,6 +9,7 @@ import tattoo7 from "@/assets/lmk-tattoo-7.jpeg";
 import tattoo8 from "@/assets/lmk-tattoo-8.jpeg";
 import tattoo9 from "@/assets/lmk-tattoo-9.jpeg";
 import tattoo10 from "@/assets/lmk-tattoo-10.jpeg";
+import type { GalleryWork } from "@/components/work-gallery";
 
 export type TattooCategory = "Geometric" | "Typography" | "Figurative" | "Botanical" | "Blackwork";
 
@@ -24,6 +25,21 @@ export const tattoos = [
   { id: "T09", src: tattoo9, category: "Figurative" as const, alt: "Abstract falling figures tattoo" },
   { id: "T10", src: tattoo10, category: "Blackwork" as const, alt: "Geometric blackwork armband tattoo" },
 ] as const;
+
+// Placeholder artworks: no photos yet, so the Art gallery shows mountain art until real works are added.
+// To add an artwork, import its image like the tattoos above and set `src`.
+export const artworks: readonly GalleryWork[] = [
+  { id: "A01", category: "Painting", alt: "Placeholder for artwork A01" },
+  { id: "A02", category: "Drawing", alt: "Placeholder for artwork A02" },
+  { id: "A03", category: "Painting", alt: "Placeholder for artwork A03" },
+  { id: "A04", category: "Print", alt: "Placeholder for artwork A04" },
+  { id: "A05", category: "Mixed media", alt: "Placeholder for artwork A05" },
+  { id: "A06", category: "Drawing", alt: "Placeholder for artwork A06" },
+  { id: "A07", category: "Painting", alt: "Placeholder for artwork A07" },
+  { id: "A08", category: "Study", alt: "Placeholder for artwork A08" },
+  { id: "A09", category: "Print", alt: "Placeholder for artwork A09" },
+  { id: "A10", category: "Mixed media", alt: "Placeholder for artwork A10" },
+];
 
 export const sampleProducts = [
   { id: "S01", name: "Studio print 01", kind: "Archival print · sample", price: 80 },
@@ -107,6 +123,36 @@ export const practice = {
     {
       title: "Installations",
       text: "Spatial work that turns a room into an experience, from small interventions to large installations.",
+    },
+  ],
+} as const;
+
+/** Art page intro: how LMK works as an artist. Placeholder copy, to be refined with LMK. */
+export const artProcess = {
+  label: "How I work",
+  heading: "Art comes first",
+  intro:
+    "Drawing, painting and designing are where everything I make begins. I work from intuition, nature and the stories around me, and let each piece find its own form.",
+  steps: [
+    {
+      title: "Sketchbook",
+      text: "Every work starts on paper: quick lines, studies and ideas collected along the way.",
+    },
+    {
+      title: "Painting",
+      text: "Colour, layers and texture. I work on canvas, paper and whatever surface the idea asks for.",
+    },
+    {
+      title: "Mixed media",
+      text: "Prints, collage and found materials. I like to cross techniques and see what happens.",
+    },
+    {
+      title: "Commissions",
+      text: "Want a piece for your home or space? Tell me what you have in mind and I'll make something just for you.",
+    },
+    {
+      title: "Price on request",
+      text: "Original works and commissions are priced individually. Ask me about available pieces.",
     },
   ],
 } as const;
