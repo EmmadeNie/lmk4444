@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, ShoppingBag, X } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
 const links = [
@@ -20,11 +20,12 @@ export function LmkLogo({ suffix }: { suffix?: string | undefined }) {
   );
 }
 
-export function SiteShell({ children, suffix, cartCount = 0 }: { children: ReactNode; suffix?: string; cartCount?: number }) {
+/** `style` lets a page swap the flat background for its own, such as a pattern. */
+export function SiteShell({ children, suffix, cartCount = 0, style }: { children: ReactNode; suffix?: string; cartCount?: number; style?: CSSProperties }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground" style={style}>
       <header className="fixed inset-x-0 top-0 z-40 border-b border-structure/55 bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-screen-2xl items-center justify-between px-5 md:px-8">
           <Link to="/" aria-label="LMK home" onClick={() => setOpen(false)}><LmkLogo suffix={suffix} /></Link>
