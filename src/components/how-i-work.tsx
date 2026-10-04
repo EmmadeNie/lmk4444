@@ -1,12 +1,32 @@
 import { MountainArt } from "@/components/mountain-art";
+import { useScrollProgress } from "@/hooks/use-scroll-progress";
 import { tattooProcess } from "@/lib/lmk-data";
 
-/** The original homepage hero art, closing the tattoo gallery with how LMK works. */
-export function MountainBanner() {
+/**
+ * How LMK works as a tattoo artist. Two looks: over the mountain art (closing the
+ * tattoo gallery) or on plain black. With `overlap`, the section slides up over the
+ * banner above it as you scroll (tablet and up).
+ */
+export function HowIWork({
+  variant = "mountain",
+  overlap = false,
+}: {
+  variant?: "mountain" | "black";
+  overlap?: boolean;
+}) {
+  const ref = useScrollProgress<HTMLElement>("--how-p");
+
   return (
-    <section className="relative isolate overflow-hidden border-y border-structure/60">
-      <MountainArt seed={7} stripes density={34} className="absolute inset-0 -z-20" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/80 to-background/30 md:bg-gradient-to-r md:from-background/90 md:via-background/70 md:to-background/20" />
+    <section
+      ref={ref}
+      className={`relative isolate overflow-hidden border-y border-structure/60 ${variant === "black" ? "bg-background" : ""} ${overlap ? "z-10 md:-mt-32 md:[transform:translate3d(0,max(0rem,calc(var(--how-p,0)*-8rem)),0)] md:will-change-transform" : ""}`}
+    >
+      {variant === "mountain" ? (
+        <>
+          <MountainArt seed={7} stripes density={34} className="absolute inset-0 -z-20" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/80 to-background/30 md:bg-gradient-to-r md:from-background/90 md:via-background/70 md:to-background/20" />
+        </>
+      ) : null}
       <div className="mx-auto grid min-h-[70svh] max-w-screen-2xl grid-cols-12 gap-x-4 gap-y-12 px-5 py-20 md:min-h-[75vh] md:items-center md:px-8 md:py-28">
         <div className="col-span-12 lg:col-span-5">
           <span className="mb-5 block text-xs font-semibold uppercase text-metadata">
