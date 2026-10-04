@@ -25,7 +25,7 @@ function Index() {
         </div>
         <div className="col-span-12 flex flex-col justify-center py-12 md:col-span-5 md:pl-10">
           <span className="mb-5 text-xs font-semibold uppercase text-metadata">LMK / Interdisciplinary artist</span>
-          <h1 className="font-display text-5xl uppercase leading-[0.92] sm:text-6xl lg:text-7xl">Discipline<br />as <span className="text-discipline">constraint</span></h1>
+          <h1 className="break-words font-display text-5xl uppercase leading-[0.92] sm:text-5xl lg:text-6xl">Discipline<br />as <span className="text-discipline">constraint</span></h1>
           <p className="mt-8 max-w-md text-lg leading-relaxed text-muted-foreground">A practice moving between permanent lines, spatial work, independent projects, and limited objects.</p>
           <Link to="/projects" className="mt-10 inline-flex w-fit items-center gap-3 bg-discipline px-4 py-3 text-sm font-semibold uppercase text-primary-foreground transition-colors hover:bg-interactive">View all projects <ArrowRight size={16} /></Link>
         </div>
