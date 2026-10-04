@@ -1,19 +1,20 @@
 import { Play, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { MountainArt } from "@/components/mountain-art";
 import { Button } from "@/components/ui/button";
 import { installations, type Installation } from "@/lib/lmk-data";
 
 /**
- * Installations as black text boxes. While scrolling, each box drifts up a little faster than the
- * page, is largest in the middle of the screen, and shrinks and fades as it moves to the top.
- * The list repeats as you near the end, so the scroll never ends.
+ * Installations as black text boxes, led by an "Installation archive" title box. While scrolling,
+ * each box drifts up a little faster than the page, is largest in the middle of the space below
+ * `stickyTop` (the intro that stays put), and shrinks and fades as it moves up towards it.
+ * The list, title box included, repeats as you near the end, so the scroll never ends.
  * Clicking a box opens a preview with (placeholder) images and, where set, a video.
  */
-export function InstallationList() {
+export function InstallationList({ stickyTop }: { stickyTop?: RefObject<HTMLElement | null> }) {
   const [selected, setSelected] = useState<Installation | null>(null);
   const [rounds, setRounds] = useState(2);
-  const boxes = useRef<Array<HTMLButtonElement | null>>([]);
+  const boxes = useRef<Array<HTMLElement | null>>([]);
   const end = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -34,19 +35,19 @@ export function InstallationList() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame = 0;
     const update = () => {
-      const middle = window.innerHeight / 2;
+      // The boxes move through the space between the sticky intro and the bottom of the screen.
+      const top = stickyTop?.current?.getBoundingClientRect().bottom ?? 0;
+      const half = Math.max(1, (window.innerHeight - top) / 2);
+      const middle = top + half;
       boxes.current.forEach((box) => {
         if (!box) return;
         const rect = box.parentElement?.getBoundingClientRect();
         if (!rect) return;
-        // -1 at the top of the screen, 0 in the middle, 1 at the bottom.
-        const offset = Math.max(
-          -1.4,
-          Math.min(1.4, (rect.top + rect.height / 2 - middle) / middle),
-        );
+        // -1 at the top of that space, 0 in the middle, 1 at the bottom of the screen.
+        const offset = Math.max(-1.4, Math.min(1.4, (rect.top + rect.height / 2 - middle) / half));
         const scale = 1 - 0.35 * Math.min(Math.abs(offset), 1);
-        // Gone by the time it reaches the "Installation archive" box that stays at the top.
-        const opacity = offset < 0 ? Math.max(0, 1 - Math.max(0, -offset - 0.1) / 0.45) : 1;
+        // Faded out by the time it reaches the intro.
+        const opacity = offset < 0 ? Math.max(0, 1 - Math.max(0, -offset - 0.3) / 0.55) : 1;
         box.style.transform = `translateY(${offset * 70}px) scale(${scale})`;
         box.style.opacity = String(opacity);
       });
@@ -63,7 +64,7 @@ export function InstallationList() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [rounds]);
+  }, [rounds, stickyTop]);
 
   useEffect(() => {
     if (!selected) return;
@@ -82,17 +83,30 @@ export function InstallationList() {
   return (
     <>
       <div aria-label="Installations">
-        {Array.from({ length: rounds }, (_, round) =>
-          installations.map((installation, index) => {
-            const position = round * installations.length + index;
-            return (
+        {Array.from({ length: rounds }, (_, round) => {
+          const first = round * (installations.length + 1);
+          return [
+            <div key={`${round}-archive`} className="grid min-h-[60vh] place-items-center">
+              <div
+                ref={(element) => {
+                  boxes.current[first] = element;
+                }}
+                className="bg-background/90 px-8 py-6 text-center will-change-transform"
+              >
+                <span className="block font-display text-3xl uppercase">Installation archive</span>
+                <span className="mt-4 block text-sm text-muted-foreground">
+                  Project documentation can be added here.
+                </span>
+              </div>
+            </div>,
+            ...installations.map((installation, index) => (
               <div
                 key={`${round}-${installation.id}`}
-                className="grid min-h-[70vh] place-items-center"
+                className="grid min-h-[60vh] place-items-center"
               >
                 <button
                   ref={(element) => {
-                    boxes.current[position] = element;
+                    boxes.current[first + index + 1] = element;
                   }}
                   type="button"
                   onClick={() => setSelected(installation)}
@@ -107,9 +121,9 @@ export function InstallationList() {
                   </span>
                 </button>
               </div>
-            );
-          }),
-        )}
+            )),
+          ];
+        })}
         <div ref={end} aria-hidden="true" />
       </div>
       {selected ? (
