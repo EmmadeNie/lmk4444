@@ -34,19 +34,16 @@ function ProjectsPage() {
 
   return (
     <SiteShell suffix="projects">
-      <section className="mx-auto grid max-w-screen-2xl gap-6 px-5 pb-12 pt-12 md:px-8 md:pb-20 md:pt-24">
-        <h1 className="font-display text-[clamp(4.5rem,17vw,15.5rem)] leading-[0.82] tracking-[-0.035em]">
-          Projects
-        </h1>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <p className="max-w-md text-lg text-muted-foreground">
-            A shared register across disciplines. Each entry keeps its own context while remaining
-            part of the larger practice.
-          </p>
-          <span className="text-xs font-semibold uppercase tracking-wider text-metadata">
-            {projects.length} entries
-          </span>
-        </div>
+      <section className="mx-auto flex max-w-screen-2xl flex-col items-center px-5 pb-14 pt-16 text-center md:px-8 md:pt-24">
+        <span className="mb-4 text-xs font-semibold uppercase text-discipline">03 / Index</span>
+        <h1 className="font-display text-5xl uppercase leading-none sm:text-7xl">Projects</h1>
+        <p className="mt-5 max-w-lg text-base text-muted-foreground">
+          A shared register across disciplines. Each entry keeps its own context while remaining
+          part of the larger practice.
+        </p>
+        <span className="mt-7 text-xs font-semibold uppercase text-metadata">
+          {projects.length} entries
+        </span>
       </section>
 
       <ul className="border-t border-structure/70 pb-28" onMouseLeave={() => setHover(null)}>

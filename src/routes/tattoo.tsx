@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { MountainBanner } from "@/components/mountain-banner";
 import { SiteShell } from "@/components/site-shell";
 import { TattooGallery } from "@/components/tattoo-gallery";
 
@@ -15,5 +16,5 @@ export const Route = createFileRoute("/tattoo")({
 });
 
 function TattooPage() {
-  return <SiteShell suffix="tattoo"><section className="mx-auto max-w-screen-2xl overflow-hidden px-5 pb-28 pt-16 md:px-8 md:pt-24"><TattooGallery /></section></SiteShell>;
+  return <SiteShell suffix="tattoo"><section className="mx-auto max-w-screen-2xl overflow-hidden px-5 pb-28 pt-16 md:px-8 md:pt-24"><TattooGallery /></section><MountainBanner /></SiteShell>;
 }
