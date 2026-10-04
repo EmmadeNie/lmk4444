@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
 const links = [
-  { to: "/art" as const, label: "Art" },
+  { to: "/artwork" as const, label: "Artwork" },
   { to: "/tattoo" as const, label: "Tattoo" },
   { to: "/installations" as const, label: "Installations" },
   { to: "/projects" as const, label: "Projects" },
@@ -53,7 +53,7 @@ export function SiteShell({ children, suffix, cartCount = 0 }: { children: React
       <footer className="border-t border-structure/60 px-5 py-10 md:px-8">
         <div className="mx-auto flex max-w-screen-2xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <LmkLogo />
-          <p className="max-w-sm text-xs uppercase text-muted-foreground">Art · Tattoo · Installations · Projects · Editions</p>
+          <p className="max-w-sm text-xs uppercase text-muted-foreground">Artwork · Tattoo · Installations · Projects · Editions</p>
           <span className="text-xs text-metadata">LMK © 2026</span>
         </div>
       </footer>
