@@ -63,7 +63,8 @@ export const about = {
 export const tattooProcess = {
   label: "How I work",
   heading: "Certified tattoo artist",
-  intro: "Every piece is done with care, safety and hygiene first.",
+  intro:
+    "Every piece is done with care, safety and hygiene first. I don't like to hurt people, and honestly, I'm not a fan of blood, so I work gently and with care for your skin. No unnecessary bleeding, no deep wounds, and clear aftercare so your tattoo heals beautifully.",
   steps: [
     {
       title: "My designs",
