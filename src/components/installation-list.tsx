@@ -6,7 +6,7 @@ import { installations, type Installation } from "@/lib/lmk-data";
 
 /**
  * Installations as black text boxes, led by an "Installation archive" title box. While scrolling,
- * each box drifts up a little faster than the page, is largest in the middle of the space below
+ * each box drifts up more slowly than the page, is largest in the middle of the space below
  * `stickyTop` (the intro that stays put), and shrinks and fades as it moves up towards it.
  * The list, title box included, repeats as you near the end, so the scroll never ends.
  * Clicking a box opens a preview with (placeholder) images and, where set, a video.
@@ -48,7 +48,8 @@ export function InstallationList({ stickyTop }: { stickyTop?: RefObject<HTMLElem
         const scale = 1 - 0.35 * Math.min(Math.abs(offset), 1);
         // Faded out by the time it reaches the intro.
         const opacity = offset < 0 ? Math.max(0, 1 - Math.max(0, -offset - 0.3) / 0.55) : 1;
-        box.style.transform = `translateY(${offset * 70}px) scale(${scale})`;
+        // Pull each box back against the scroll, so it moves at about two thirds of the page speed.
+        box.style.transform = `translateY(${-offset * half * 0.35}px) scale(${scale})`;
         box.style.opacity = String(opacity);
       });
     };
@@ -86,7 +87,7 @@ export function InstallationList({ stickyTop }: { stickyTop?: RefObject<HTMLElem
         {Array.from({ length: rounds }, (_, round) => {
           const first = round * (installations.length + 1);
           return [
-            <div key={`${round}-archive`} className="grid min-h-[60vh] place-items-center">
+            <div key={`${round}-archive`} className="grid min-h-[90vh] place-items-center">
               <div
                 ref={(element) => {
                   boxes.current[first] = element;
@@ -102,7 +103,7 @@ export function InstallationList({ stickyTop }: { stickyTop?: RefObject<HTMLElem
             ...installations.map((installation, index) => (
               <div
                 key={`${round}-${installation.id}`}
-                className="grid min-h-[60vh] place-items-center"
+                className="grid min-h-[90vh] place-items-center"
               >
                 <button
                   ref={(element) => {
