@@ -1,3 +1,4 @@
+import aboutPortrait from "@/assets/lmk-about-portrait.jpg";
 import tattoo1 from "@/assets/lmk-tattoo-1.jpeg";
 import tattoo2 from "@/assets/lmk-tattoo-2.jpeg";
 import tattoo3 from "@/assets/lmk-tattoo-3.jpeg";
@@ -43,3 +44,18 @@ export const projects: readonly LmkProject[] = [
   { no: "002", title: "Installation archive", tags: ["Installation", "Spatial"], status: "Open archive", to: "/installations" },
   { no: "003", title: "Independent studies", tags: ["Mixed media"], status: "Ongoing" },
 ];
+
+export const about = {
+  label: "About me",
+  heading: "Hi, I'm LMK",
+  portrait: { src: aboutPortrait, alt: "LMK in profile, lit by blue light through haze" },
+  paragraphs: [
+    "Placeholder bio. I'm an interdisciplinary artist working across tattoo, installation, independent projects, and limited editions.",
+    "Placeholder bio. Replace this with a few lines about where you work, how you got here, and what drives the practice.",
+  ],
+  facts: [
+    ["Based in", "City, Country"],
+    ["Practice", "Tattoo, installation, projects"],
+    ["Contact", "hello@example.com"],
+  ],
+} as const;
