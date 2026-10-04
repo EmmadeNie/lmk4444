@@ -47,6 +47,27 @@ export const sampleProducts = [
   { id: "S02", name: "Object study 01", kind: "Small edition · sample", price: 140 },
   { id: "S03", name: "Studio garment 01", kind: "Cotton · sample", price: 95 },
 ];
+export type Installation = {
+  id: string;
+  title: string;
+  /** Short line under the title in the preview. Placeholder until the real text is supplied. */
+  caption: string;
+  /** Number of placeholder images in the preview, until real photos are supplied. */
+  images: number;
+  /** Shows a video placeholder in the preview. */
+  video?: boolean;
+};
+
+export const installations: readonly Installation[] = [
+  { id: "podium-loveland", title: "Podium Loveland", caption: "Stage installation · placeholder text", images: 4 },
+  { id: "projection-mapping-collective", title: "Projection mapping Collective", caption: "Projection mapping · placeholder text", images: 3, video: true },
+  // Placeholder examples so the scroll can be judged; replace with real installations.
+  { id: "example-light-room", title: "Light room", caption: "Example installation · placeholder", images: 3 },
+  { id: "example-mountain-pavilion", title: "Mountain pavilion", caption: "Example installation · placeholder", images: 4 },
+  { id: "example-garden-shrine", title: "Garden shrine", caption: "Example installation · placeholder", images: 2 },
+  { id: "example-night-market", title: "Night market wall", caption: "Example installation · placeholder", images: 3, video: true },
+];
+
 export type LmkProject = {
   no: string;
   title: string;
