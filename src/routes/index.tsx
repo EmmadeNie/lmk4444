@@ -1,6 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import { ArrowRight } from "lucide-react";
 import { MountainArt } from "@/components/mountain-art";
 import { SiteShell } from "@/components/site-shell";
 import { about } from "@/lib/lmk-data";
@@ -79,12 +78,6 @@ function Index() {
               A practice moving between permanent lines, spatial work, independent projects, and
               limited objects.
             </p>
-            <Link
-              to="/projects"
-              className="mt-10 inline-flex w-fit items-center gap-3 bg-discipline px-4 py-3 text-sm font-semibold uppercase text-primary-foreground transition-colors hover:bg-interactive"
-            >
-              View all projects <ArrowRight size={16} />
-            </Link>
           </div>
         </div>
       </section>
