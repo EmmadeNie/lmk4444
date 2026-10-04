@@ -8,6 +8,7 @@ import tattoo7 from "@/assets/lmk-tattoo-7.jpeg.asset.json";
 import tattoo8 from "@/assets/lmk-tattoo-8.jpeg.asset.json";
 import tattoo9 from "@/assets/lmk-tattoo-9.jpeg.asset.json";
 import tattoo10 from "@/assets/lmk-tattoo-10.jpeg.asset.json";
+import type { GalleryWork } from "@/components/work-gallery";
 
 export type TattooCategory = "Geometric" | "Typography" | "Figurative" | "Botanical" | "Blackwork";
 
@@ -24,6 +25,19 @@ export const tattoos = [
   { id: "T10", src: tattoo10.url, category: "Blackwork" as const, alt: "Geometric blackwork armband tattoo" },
 ] as const;
 
+// Placeholder paintings: no photos yet, so the gallery shows mountain art until real works are added.
+// To add a painting, import its image like the tattoos above and set `src`.
+export const paintings: readonly GalleryWork[] = [
+  { id: "P01", category: "Oil", alt: "Placeholder for painting P01" },
+  { id: "P02", category: "Acrylic", alt: "Placeholder for painting P02" },
+  { id: "P03", category: "Oil", alt: "Placeholder for painting P03" },
+  { id: "P04", category: "Watercolour", alt: "Placeholder for painting P04" },
+  { id: "P05", category: "Study", alt: "Placeholder for painting P05" },
+  { id: "P06", category: "Acrylic", alt: "Placeholder for painting P06" },
+  { id: "P07", category: "Oil", alt: "Placeholder for painting P07" },
+  { id: "P08", category: "Study", alt: "Placeholder for painting P08" },
+];
+
 export const sampleProducts = [
   { id: "S01", name: "Studio print 01", kind: "Archival print · sample", price: 80 },
   { id: "S02", name: "Object study 01", kind: "Small edition · sample", price: 140 },
@@ -34,12 +48,13 @@ export type LmkProject = {
   title: string;
   tags: readonly string[];
   status: string;
-  to?: "/tattoo" | "/installations";
+  to?: "/tattoo" | "/paintings" | "/installations";
   image?: { src: string; alt: string };
 };
 
 export const projects: readonly LmkProject[] = [
   { no: "001", title: "Tattoo archive", tags: ["Tattoo", "Fine line"], status: "10 works", to: "/tattoo", image: { src: tattoos[7].src, alt: tattoos[7].alt } },
-  { no: "002", title: "Installation archive", tags: ["Installation", "Spatial"], status: "Open archive", to: "/installations" },
-  { no: "003", title: "Independent studies", tags: ["Mixed media"], status: "Ongoing" },
+  { no: "002", title: "Paintings", tags: ["Painting"], status: `${paintings.length} works`, to: "/paintings" },
+  { no: "003", title: "Installation archive", tags: ["Installation", "Spatial"], status: "Open archive", to: "/installations" },
+  { no: "004", title: "Independent studies", tags: ["Mixed media"], status: "Ongoing" },
 ];
