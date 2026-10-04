@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArtRouteImport } from './routes/art'
 import { Route as InstallationsRouteImport } from './routes/installations'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ShopRouteImport } from './routes/shop'
@@ -19,6 +20,11 @@ import { Route as TattooBRouteImport } from './routes/tattoo-b'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArtRoute = ArtRouteImport.update({
+  id: '/art',
+  path: '/art',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InstallationsRoute = InstallationsRouteImport.update({
@@ -49,6 +55,7 @@ const TattooBRoute = TattooBRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/art': typeof ArtRoute
   '/installations': typeof InstallationsRoute
   '/projects': typeof ProjectsRoute
   '/shop': typeof ShopRoute
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/art': typeof ArtRoute
   '/installations': typeof InstallationsRoute
   '/projects': typeof ProjectsRoute
   '/shop': typeof ShopRoute
@@ -66,6 +74,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/art': typeof ArtRoute
   '/installations': typeof InstallationsRoute
   '/projects': typeof ProjectsRoute
   '/shop': typeof ShopRoute
@@ -75,12 +84,26 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/installations' | '/projects' | '/shop' | '/tattoo' | '/tattoo-b'
+    | '/'
+    | '/art'
+    | '/installations'
+    | '/projects'
+    | '/shop'
+    | '/tattoo'
+    | '/tattoo-b'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/installations' | '/projects' | '/shop' | '/tattoo' | '/tattoo-b'
+  to:
+    | '/'
+    | '/art'
+    | '/installations'
+    | '/projects'
+    | '/shop'
+    | '/tattoo'
+    | '/tattoo-b'
   id:
     | '__root__'
     | '/'
+    | '/art'
     | '/installations'
     | '/projects'
     | '/shop'
@@ -90,6 +113,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArtRoute: typeof ArtRoute
   InstallationsRoute: typeof InstallationsRoute
   ProjectsRoute: typeof ProjectsRoute
   ShopRoute: typeof ShopRoute
@@ -104,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/art': {
+      id: '/art'
+      path: '/art'
+      fullPath: '/art'
+      preLoaderRoute: typeof ArtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/installations': {
@@ -146,6 +177,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArtRoute: ArtRoute,
   InstallationsRoute: InstallationsRoute,
   ProjectsRoute: ProjectsRoute,
   ShopRoute: ShopRoute,
