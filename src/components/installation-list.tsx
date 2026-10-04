@@ -7,11 +7,28 @@ import { installations, type Installation } from "@/lib/lmk-data";
 /**
  * Installations as black text boxes. While scrolling, each box drifts up a little faster than the
  * page, is largest in the middle of the screen, and shrinks and fades as it moves to the top.
+ * The list repeats as you near the end, so the scroll never ends.
  * Clicking a box opens a preview with (placeholder) images and, where set, a video.
  */
 export function InstallationList() {
   const [selected, setSelected] = useState<Installation | null>(null);
+  const [rounds, setRounds] = useState(2);
   const boxes = useRef<Array<HTMLButtonElement | null>>([]);
+  const end = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const sentinel = end.current;
+    if (!sentinel || typeof IntersectionObserver === "undefined") return;
+    // Add another round of installations before the visitor reaches the end of the list.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) setRounds((count) => count + 1);
+      },
+      { rootMargin: "0px 0px 150% 0px" },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [rounds]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -28,7 +45,8 @@ export function InstallationList() {
           Math.min(1.4, (rect.top + rect.height / 2 - middle) / middle),
         );
         const scale = 1 - 0.35 * Math.min(Math.abs(offset), 1);
-        const opacity = offset < 0 ? Math.max(0, 1 - Math.max(0, -offset - 0.25) * 1.4) : 1;
+        // Gone by the time it reaches the "Installation archive" box that stays at the top.
+        const opacity = offset < 0 ? Math.max(0, 1 - Math.max(0, -offset - 0.1) / 0.45) : 1;
         box.style.transform = `translateY(${offset * 70}px) scale(${scale})`;
         box.style.opacity = String(opacity);
       });
@@ -45,7 +63,7 @@ export function InstallationList() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [rounds]);
 
   useEffect(() => {
     if (!selected) return;
@@ -64,26 +82,35 @@ export function InstallationList() {
   return (
     <>
       <div aria-label="Installations">
-        {installations.map((installation, index) => (
-          <div key={installation.id} className="grid min-h-[70vh] place-items-center">
-            <button
-              ref={(element) => {
-                boxes.current[index] = element;
-              }}
-              type="button"
-              onClick={() => setSelected(installation)}
-              className="bg-background/90 px-8 py-8 text-center will-change-transform hover:bg-background md:px-14 md:py-10"
-              aria-label={`Open ${installation.title}`}
-            >
-              <span className="block font-display text-3xl uppercase sm:text-5xl">
-                {installation.title}
-              </span>
-              <span className="mt-4 block text-sm text-muted-foreground">
-                {installation.caption}
-              </span>
-            </button>
-          </div>
-        ))}
+        {Array.from({ length: rounds }, (_, round) =>
+          installations.map((installation, index) => {
+            const position = round * installations.length + index;
+            return (
+              <div
+                key={`${round}-${installation.id}`}
+                className="grid min-h-[70vh] place-items-center"
+              >
+                <button
+                  ref={(element) => {
+                    boxes.current[position] = element;
+                  }}
+                  type="button"
+                  onClick={() => setSelected(installation)}
+                  className="bg-background/90 px-8 py-8 text-center will-change-transform hover:bg-background md:px-14 md:py-10"
+                  aria-label={`Open ${installation.title}`}
+                >
+                  <span className="block font-display text-3xl uppercase sm:text-5xl">
+                    {installation.title}
+                  </span>
+                  <span className="mt-4 block text-sm text-muted-foreground">
+                    {installation.caption}
+                  </span>
+                </button>
+              </div>
+            );
+          }),
+        )}
+        <div ref={end} aria-hidden="true" />
       </div>
       {selected ? (
         <div

@@ -61,6 +61,11 @@ export type Installation = {
 export const installations: readonly Installation[] = [
   { id: "podium-loveland", title: "Podium Loveland", caption: "Stage installation · placeholder text", images: 4 },
   { id: "projection-mapping-collective", title: "Projection mapping Collective", caption: "Projection mapping · placeholder text", images: 3, video: true },
+  // Placeholder examples so the scroll can be judged; replace with real installations.
+  { id: "example-light-room", title: "Light room", caption: "Example installation · placeholder", images: 3 },
+  { id: "example-mountain-pavilion", title: "Mountain pavilion", caption: "Example installation · placeholder", images: 4 },
+  { id: "example-garden-shrine", title: "Garden shrine", caption: "Example installation · placeholder", images: 2 },
+  { id: "example-night-market", title: "Night market wall", caption: "Example installation · placeholder", images: 3, video: true },
 ];
 
 export type LmkProject = {
