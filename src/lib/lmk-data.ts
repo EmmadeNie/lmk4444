@@ -43,3 +43,17 @@ export const projects: readonly LmkProject[] = [
   { no: "002", title: "Installation archive", tags: ["Installation", "Spatial"], status: "Open archive", to: "/installations" },
   { no: "003", title: "Independent studies", tags: ["Mixed media"], status: "Ongoing" },
 ];
+
+export const about = {
+  label: "About me",
+  heading: "Hi, I'm LMK",
+  paragraphs: [
+    "Placeholder bio. I'm an interdisciplinary artist working across tattoo, installation, independent projects, and limited editions.",
+    "Placeholder bio. Replace this with a few lines about where you work, how you got here, and what drives the practice.",
+  ],
+  facts: [
+    ["Based in", "City, Country"],
+    ["Practice", "Tattoo, installation, projects"],
+    ["Contact", "hello@example.com"],
+  ],
+} as const;
