@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { MountainArt } from "@/components/mountain-art";
 import { SiteShell } from "@/components/site-shell";
@@ -25,8 +25,40 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+// Sets --about-p on the section: -1 as it enters from below, 0 centred, 1 as it leaves above.
+function useScrollProgress<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = el.getBoundingClientRect();
+      const progress = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
+      el.style.setProperty("--about-p", Math.max(-1, Math.min(1, -progress)).toFixed(3));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  return ref;
+}
+
 function Index() {
-  const [aboutOpen, setAboutOpen] = useState(false);
+  const aboutRef = useScrollProgress<HTMLElement>();
 
   return (
     <SiteShell>
@@ -57,33 +89,29 @@ function Index() {
         </div>
       </section>
 
-      <section id="about" className="group relative overflow-hidden border-b border-structure/60">
-        <img src={about.portrait.src} alt={about.portrait.alt} className="block h-auto w-full" />
-
-        <div
-          className={`px-5 pb-6 pt-8 transition-all duration-500 md:absolute md:bottom-0 md:inset-x-0 md:bg-gradient-to-t md:from-background/90 md:to-transparent md:p-8 md:pt-24 md:group-hover:-translate-x-8 md:group-hover:opacity-0 lg:p-12 lg:pt-32 ${aboutOpen ? "md:-translate-x-8 md:opacity-0" : ""}`}
-        >
-          <span className="text-xs font-semibold uppercase text-discipline">{about.label}</span>
-          <h2 className="mt-4 font-display text-4xl uppercase md:text-5xl">{about.heading}</h2>
-          <button
-            type="button"
-            onClick={() => setAboutOpen((open) => !open)}
-            aria-expanded={aboutOpen}
-            aria-controls="about-panel"
-            className="mt-6 inline-flex items-center gap-3 bg-discipline px-4 py-3 text-sm font-semibold uppercase text-primary-foreground transition-colors hover:bg-interactive"
-          >
-            {aboutOpen ? "Read less" : "Read more"}{" "}
-            <ArrowRight
-              size={16}
-              className={`transition-transform ${aboutOpen ? "-rotate-90 md:rotate-180" : "rotate-90 md:rotate-0"}`}
-            />
-          </button>
+      <section
+        id="about"
+        ref={aboutRef}
+        tabIndex={0}
+        className="group relative overflow-hidden border-b border-structure/60 outline-none"
+      >
+        <div className="overflow-hidden">
+          <img
+            src={about.portrait.src}
+            alt={about.portrait.alt}
+            className="block h-auto w-full scale-[1.15] will-change-transform"
+            style={{ transform: "translate3d(0, calc(var(--about-p, 0) * 6%), 0)" }}
+          />
         </div>
 
-        <div
-          id="about-panel"
-          className={`${aboutOpen ? "block" : "hidden"} px-5 pb-12 md:absolute md:inset-y-0 md:right-0 md:flex md:w-1/2 md:flex-col md:justify-center md:overflow-y-auto md:border-l md:border-structure/60 md:bg-background/90 md:p-10 md:backdrop-blur-sm md:transition-transform md:duration-500 md:group-hover:translate-x-0 lg:w-[42%] lg:p-14 ${aboutOpen ? "md:translate-x-0" : "md:translate-x-full"}`}
-        >
+        <div className="px-5 pb-6 pt-8 transition-all duration-500 md:absolute md:inset-x-0 md:bottom-0 md:bg-gradient-to-t md:from-background/90 md:to-transparent md:p-8 md:pt-24 md:group-hover:-translate-x-8 md:group-hover:opacity-0 md:group-focus:-translate-x-8 md:group-focus:opacity-0 lg:p-12 lg:pt-32">
+          <div className="md:[transform:translate3d(0,calc(var(--about-p,0)*-4rem),0)] md:will-change-transform">
+            <span className="text-xs font-semibold uppercase text-discipline">{about.label}</span>
+            <h2 className="mt-4 font-display text-4xl uppercase md:text-5xl">{about.heading}</h2>
+          </div>
+        </div>
+
+        <div className="px-5 pb-12 md:absolute md:inset-y-0 md:right-0 md:flex md:w-1/2 md:translate-x-full md:flex-col md:justify-center md:overflow-y-auto md:border-l md:border-structure/60 md:bg-background/90 md:p-10 md:backdrop-blur-sm md:transition-transform md:duration-500 md:group-hover:translate-x-0 md:group-focus:translate-x-0 lg:w-[42%] lg:p-14">
           <span className="hidden text-xs font-semibold uppercase text-discipline md:block">
             {about.label}
           </span>
