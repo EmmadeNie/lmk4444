@@ -1,4 +1,5 @@
 import aboutPortrait from "@/assets/lmk-about-portrait.jpg";
+import artBanner from "@/assets/lmk-art-banner.jpg";
 import tattoo1 from "@/assets/lmk-tattoo-1.jpeg";
 import tattoo2 from "@/assets/lmk-tattoo-2.jpeg";
 import tattoo3 from "@/assets/lmk-tattoo-3.jpeg";
@@ -129,6 +130,7 @@ export const practice = {
 
 /** Art page intro: how LMK works as an artist. Placeholder copy, to be refined with LMK. */
 export const artProcess = {
+  banner: { src: artBanner, alt: "LMK holding a bundle of paint brushes in yellow light" },
   label: "How I work",
   heading: "Art comes first",
   intro:
