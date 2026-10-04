@@ -88,3 +88,25 @@ export const tattooProcess = {
     },
   ],
 } as const;
+
+/** Homepage overview of everything LMK does. Placeholder copy, to be refined with LMK. */
+export const practice = {
+  label: "What I do",
+  heading: "Artist first",
+  intro:
+    "Everything starts with art. Drawing, designing and making things is at the heart of all my work, whether it ends up on paper, on skin or in a space.",
+  steps: [
+    {
+      title: "Artist",
+      text: "Art comes first. I draw, paint and design, and every other discipline grows from there.",
+    },
+    {
+      title: "Tattoo",
+      text: "Certified tattoo artist. My own designs or a piece made just for you, done with care, safety and organic products.",
+    },
+    {
+      title: "Installations",
+      text: "Spatial work that turns a room into an experience, from small interventions to large installations.",
+    },
+  ],
+} as const;
