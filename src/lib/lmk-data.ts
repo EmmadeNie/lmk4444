@@ -78,6 +78,10 @@ export const tattooProcess = {
       text: "I'm a designer at heart. Give me the freedom and I'll create a one-of-a-kind piece, just for you.",
     },
     {
+      title: "Your story",
+      text: "Tell me your story and I'll design a piece based on it.",
+    },
+    {
       title: "Price on request",
       text: "Every tattoo is different, so we agree on the price together.",
     },
