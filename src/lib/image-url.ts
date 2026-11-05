@@ -11,3 +11,7 @@ export function setImageOverride(src: string, url: string) {
 export function imageUrl(src: string) {
   return overrides.get(src) ?? src;
 }
+
+export function setImageOverrides(map: Record<string, string>) {
+  for (const [src, url] of Object.entries(map)) overrides.set(src, url);
+}
