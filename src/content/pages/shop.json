@@ -1,0 +1,48 @@
+{
+  "title": "LMKshop — Limited editions",
+  "description": "A preview shop for limited LMK prints, studio objects, and garments.",
+  "logoSuffix": "shop",
+  "background": "plain",
+  "hidden": false,
+  "blocks": [
+    {
+      "id": "shop-products",
+      "type": "products",
+      "label": "Sample catalogue",
+      "heading": "Objects\nin edition",
+      "text": "A working shop preview. Product names, stock, and prices are placeholders until the real collection is supplied.",
+      "items": [
+        {
+          "id": "S01",
+          "name": "Studio print 01",
+          "kind": "Archival print · sample",
+          "price": 80,
+          "image": {
+            "src": "",
+            "alt": ""
+          }
+        },
+        {
+          "id": "S02",
+          "name": "Object study 01",
+          "kind": "Small edition · sample",
+          "price": 140,
+          "image": {
+            "src": "",
+            "alt": ""
+          }
+        },
+        {
+          "id": "S03",
+          "name": "Studio garment 01",
+          "kind": "Cotton · sample",
+          "price": 95,
+          "image": {
+            "src": "",
+            "alt": ""
+          }
+        }
+      ]
+    }
+  ]
+}

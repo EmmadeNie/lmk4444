@@ -1,0 +1,122 @@
+{
+  "title": "LMKtattoo — Tattoo archive",
+  "description": "An image-led archive of fine-line, geometric, figurative, botanical, typographic, and blackwork tattoos by LMK.",
+  "logoSuffix": "tattoo",
+  "background": "plain",
+  "hidden": false,
+  "blocks": [
+    {
+      "id": "tattoo-process",
+      "type": "steps",
+      "label": "How I work",
+      "heading": "Certified tattoo artist",
+      "intro": "Every piece is done with care, safety and hygiene first. All the inks and products I use are organic. I don't like to hurt people, and honestly, I'm not a fan of blood, so I work gently and with care for your skin. No unnecessary bleeding, no deep wounds, and clear aftercare so your tattoo heals beautifully.",
+      "steps": [
+        {
+          "title": "My designs",
+          "text": "Choose one of my own designs, ready to be placed on your skin."
+        },
+        {
+          "title": "Made for you",
+          "text": "Or I draw something new, tailored to what you have in mind. Already know what you want? Bring your references."
+        },
+        {
+          "title": "Something unique",
+          "text": "I'm a designer at heart. Give me the freedom and I'll create a one-of-a-kind piece, just for you."
+        },
+        {
+          "title": "Your story",
+          "text": "Tell me your story and I'll design a piece based on it."
+        },
+        {
+          "title": "Price on request",
+          "text": "Every tattoo is different, so we agree on the price together."
+        }
+      ],
+      "background": "pinned-mountain",
+      "backgroundImage": {
+        "src": "",
+        "alt": ""
+      },
+      "overlap": false,
+      "buttonLabel": "Gallery",
+      "buttonLink": "#gallery"
+    },
+    {
+      "id": "tattoo-gallery",
+      "type": "gallery",
+      "label": "01 / Ink",
+      "title": "Gallery",
+      "intro": "Selected tattoo work across line, form, type, image, and blackwork.",
+      "noun": "tattoo",
+      "anchor": "gallery",
+      "background": "black",
+      "backgroundImage": {
+        "src": "",
+        "alt": ""
+      },
+      "works": [
+        {
+          "id": "T01",
+          "category": "Geometric",
+          "alt": "Fine-line nested square tattoo",
+          "src": "/images/tattoo/lmk-tattoo-1.jpeg"
+        },
+        {
+          "id": "T02",
+          "category": "Typography",
+          "alt": "Small scientific formula tattoo",
+          "src": "/images/tattoo/lmk-tattoo-2.jpeg"
+        },
+        {
+          "id": "T03",
+          "category": "Typography",
+          "alt": "Scientific notation tattoo near the elbow",
+          "src": "/images/tattoo/lmk-tattoo-3.jpeg"
+        },
+        {
+          "id": "T04",
+          "category": "Figurative",
+          "alt": "Small hand-drawn face tattoo",
+          "src": "/images/tattoo/lmk-tattoo-4.jpeg"
+        },
+        {
+          "id": "T05",
+          "category": "Figurative",
+          "alt": "Fine-line winged creature tattoo",
+          "src": "/images/tattoo/lmk-tattoo-5.jpeg"
+        },
+        {
+          "id": "T06",
+          "category": "Figurative",
+          "alt": "Blackwork figure with flying birds tattoo",
+          "src": "/images/tattoo/lmk-tattoo-6.jpeg"
+        },
+        {
+          "id": "T07",
+          "category": "Typography",
+          "alt": "Layered FOCUS lettering tattoo",
+          "src": "/images/tattoo/lmk-tattoo-7.jpeg"
+        },
+        {
+          "id": "T08",
+          "category": "Botanical",
+          "alt": "Large fine-line botanical back tattoo",
+          "src": "/images/tattoo/lmk-tattoo-8.jpeg"
+        },
+        {
+          "id": "T09",
+          "category": "Figurative",
+          "alt": "Abstract falling figures tattoo",
+          "src": "/images/tattoo/lmk-tattoo-9.jpeg"
+        },
+        {
+          "id": "T10",
+          "category": "Blackwork",
+          "alt": "Geometric blackwork armband tattoo",
+          "src": "/images/tattoo/lmk-tattoo-10.jpeg"
+        }
+      ]
+    }
+  ]
+}

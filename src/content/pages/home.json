@@ -1,0 +1,45 @@
+{
+  "title": "LMK — Interdisciplinary artist",
+  "description": "LMK creates work across tattoo, installation, projects, and limited editions.",
+  "logoSuffix": "",
+  "background": "plain",
+  "hidden": false,
+  "blocks": [
+    {
+      "id": "home-about",
+      "type": "aboutBanner",
+      "label": "About me",
+      "heading": "Hi, I'm LMK",
+      "portrait": { "src": "/images/lmk-about-portrait.jpg", "alt": "LMK in profile, lit by blue light through haze" },
+      "paragraphs": [
+        "Placeholder bio. I'm an interdisciplinary artist working across tattoo, installation, independent projects, and limited editions.",
+        "Placeholder bio. Replace this with a few lines about where you work, how you got here, and what drives the practice."
+      ],
+      "facts": [
+        { "term": "Based in", "detail": "City, Country" },
+        { "term": "Practice", "detail": "Tattoo, installation, projects" },
+        { "term": "Contact", "detail": "hello@example.com" }
+      ],
+      "fitScreen": true,
+      "pinned": true,
+      "mainHeading": true
+    },
+    {
+      "id": "home-practice",
+      "type": "steps",
+      "label": "What I do",
+      "heading": "Artist first",
+      "intro": "Everything starts with art. Drawing, designing and making things is at the heart of all my work, whether it ends up on paper, on skin or in a space.",
+      "steps": [
+        { "title": "Artist", "text": "Art comes first. I draw, paint and design, and every other discipline grows from there." },
+        { "title": "Tattoo", "text": "Certified tattoo artist. My own designs or a piece made just for you, done with care, safety and organic products." },
+        { "title": "Installations", "text": "Spatial work that turns a room into an experience, from small interventions to large installations." }
+      ],
+      "background": "black",
+      "backgroundImage": { "src": "", "alt": "" },
+      "overlap": true,
+      "buttonLabel": "",
+      "buttonLink": ""
+    }
+  ]
+}
