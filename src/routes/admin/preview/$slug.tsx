@@ -1,8 +1,8 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { PageView } from "@/blocks/page-view";
-import { getPage, isPageSlug } from "@/content/pages";
-import { pageSchema, type PageContent } from "@/content/schema";
+import { pageOrEmpty } from "@/content/pages";
+import { pageSchema, slugSchema, type PageContent } from "@/content/schema";
 import { setImageOverrides } from "@/lib/image-url";
 
 /**
@@ -12,7 +12,7 @@ import { setImageOverrides } from "@/lib/image-url";
  */
 export const Route = createFileRoute("/admin/preview/$slug")({
   beforeLoad: ({ params }) => {
-    if (!isPageSlug(params.slug)) throw notFound();
+    if (!slugSchema.safeParse(params.slug).success) throw notFound();
   },
   head: () => ({ meta: [{ title: "Preview" }, { name: "robots", content: "noindex, nofollow" }] }),
   component: Preview,
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/admin/preview/$slug")({
 
 function Preview() {
   const { slug } = Route.useParams();
-  const [page, setPage] = useState<PageContent>(() => getPage(isPageSlug(slug) ? slug : "home"));
+  const [page, setPage] = useState<PageContent>(() => pageOrEmpty(slug));
   const [, setVersion] = useState(0);
 
   useEffect(() => {

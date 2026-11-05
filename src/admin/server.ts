@@ -1,8 +1,14 @@
 import { createServerFn } from "@tanstack/react-start";
 import { deleteCookie, getCookie, setCookie } from "@tanstack/react-start/server";
 import { z } from "zod";
-import { pageSchema } from "@/content/schema";
-import { sitePages } from "@/content/pages";
+import { site as builtInSite } from "@/content/pages";
+import {
+  pageSchema,
+  reservedSlugs,
+  siteSchema,
+  slugSchema,
+  type SiteContent,
+} from "@/content/schema";
 
 /**
  * Server side of the site editor. Nothing here runs in the browser, so the password and the
@@ -163,7 +169,8 @@ async function readFile(path: string, ref?: string) {
   return { sha: file.sha, text: textFromBase64(file.content) };
 }
 
-type NewFile = { path: string } & ({ content: string } | { sha: string });
+/** A file to write (content or an uploaded blob), or `sha: null` to delete it. */
+type NewFile = { path: string } & ({ content: string } | { sha: string | null });
 
 /** One commit on the live branch with all the given files, so one publish = one new version of the site. */
 async function commitFiles(files: NewFile[], message: string) {
@@ -193,9 +200,73 @@ async function commitFiles(files: NewFile[], message: string) {
   return commit.sha;
 }
 
-const slugSchema = z.enum(sitePages.map((page) => page.slug) as [string, ...string[]]);
 const pagePath = (slug: string) => `src/content/pages/${slug}.json`;
-const pageName = (slug: string) => sitePages.find((page) => page.slug === slug)?.name ?? slug;
+const SITE_PATH = "src/content/site.json";
+
+/** The latest list of pages from GitHub (falls back to the one built into the site). */
+async function readSite() {
+  const file = settings().token ? await readFile(SITE_PATH) : null;
+  if (!file) return { sha: "", site: builtInSite };
+  return { sha: file.sha, site: siteSchema.parse(JSON.parse(file.text)) };
+}
+
+const pageName = (site: SiteContent, slug: string) =>
+  site.pages.find((page) => page.slug === slug)?.name ?? slug;
+
+export const loadSite = createServerFn({ method: "GET" }).handler(async () => {
+  await requireSignIn();
+  if (!settings().token) return null;
+  return readSite();
+});
+
+/**
+ * Saves the list of pages: menu order, names and status. New pages get an empty content file;
+ * pages left out are deleted, content file and all (they stay in the GitHub history).
+ */
+export const publishSite = createServerFn({ method: "POST" })
+  .validator((data: { site: unknown; baseSha?: string; message: string }) =>
+    z
+      .object({ site: siteSchema, baseSha: z.string().optional(), message: z.string().max(120) })
+      .parse(data),
+  )
+  .handler(async ({ data }) => {
+    await requireSignIn();
+    const current = await readSite();
+    if (data.baseSha && current.sha && data.baseSha !== current.sha) {
+      return {
+        ok: false as const,
+        error: "The pages were changed somewhere else. Reload and try again.",
+        sha: current.sha,
+      };
+    }
+    const before = new Set(current.site.pages.map((page) => page.slug));
+    const after = new Set(data.site.pages.map((page) => page.slug));
+    for (const slug of after) {
+      if (!before.has(slug) && reservedSlugs.includes(slug)) {
+        return {
+          ok: false as const,
+          error: `“/${slug}” is already used by the site.`,
+          sha: current.sha,
+        };
+      }
+    }
+    const files: NewFile[] = [
+      { path: SITE_PATH, content: `${JSON.stringify(data.site, null, 2)}\n` },
+    ];
+    for (const page of data.site.pages) {
+      if (before.has(page.slug)) continue;
+      const empty = pageSchema.parse({ title: `LMK — ${page.name}` });
+      files.push({ path: pagePath(page.slug), content: `${JSON.stringify(empty, null, 2)}\n` });
+    }
+    for (const slug of before) {
+      if (!after.has(slug) && slug !== "home" && (await readFile(pagePath(slug)))) {
+        files.push({ path: pagePath(slug), sha: null });
+      }
+    }
+    await commitFiles(files, `${data.message} (site editor)`);
+    const saved = await readSite();
+    return { ok: true as const, error: "", sha: saved.sha };
+  });
 
 /** Latest published content of a page, straight from GitHub (newer than the running site while a deploy is on its way). */
 export const loadPage = createServerFn({ method: "GET" })
@@ -236,6 +307,10 @@ export const publishPage = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     await requireSignIn();
+    const { site } = await readSite();
+    if (!site.pages.some((page) => page.slug === data.slug)) {
+      throw new Error("This page doesn't exist anymore.");
+    }
     const path = pagePath(data.slug);
     const current = await readFile(path);
     if (current && data.baseSha && current.sha !== data.baseSha && !data.force) {
@@ -252,7 +327,7 @@ export const publishPage = createServerFn({ method: "POST" })
     }
     await commitFiles(
       [{ path, content: text }, ...uploads],
-      `Update the ${pageName(data.slug)} page (site editor)`,
+      `Update the ${pageName(site, data.slug)} page (site editor)`,
     );
     const saved = await readFile(path);
     return { ok: true as const, conflict: false, sha: saved?.sha ?? "" };

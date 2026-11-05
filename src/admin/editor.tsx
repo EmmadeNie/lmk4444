@@ -25,7 +25,7 @@ import {
   newId,
   type Field,
 } from "@/blocks/registry";
-import { getPage, pageInfo, type PageSlug } from "@/content/pages";
+import { pageOrEmpty, pageInfo } from "@/content/pages";
 import {
   blockSchema,
   pageSchema,
@@ -104,20 +104,20 @@ function same(a: unknown, b: unknown) {
  * page (middle) and the fields of the selected block (right). Changes are kept in this browser
  * until Publish puts them on the live site.
  */
-export function PageEditor({ slug, status }: { slug: PageSlug; status: AdminStatus }) {
+export function PageEditor({ slug, status }: { slug: string; status: AdminStatus }) {
   const info = pageInfo(slug);
   const canPublish = status.signedIn && status.publishingSet;
 
   // What's live (or about to be): the starting point for "unpublished changes".
   const [published, setPublished] = useState<{ page: PageContent; sha: string }>(() => ({
-    page: getPage(slug),
+    page: pageOrEmpty(slug),
     sha: "",
   }));
-  const [page, setPageState] = useState<PageContent>(() => getPage(slug));
+  const [page, setPageState] = useState<PageContent>(() => pageOrEmpty(slug));
   const [uploads, setUploads] = useState<Record<string, Upload>>({});
   const [previews, setPreviews] = useState<Record<string, string>>({});
   const [selected, setSelected] = useState<string | "page">(
-    () => getPage(slug).blocks[0]?.id ?? "page",
+    () => pageOrEmpty(slug).blocks[0]?.id ?? "page",
   );
   const [past, setPast] = useState<PageContent[]>([]);
   const [future, setFuture] = useState<PageContent[]>([]);
@@ -134,7 +134,7 @@ export function PageEditor({ slug, status }: { slug: PageSlug; status: AdminStat
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      let base = { page: getPage(slug), sha: "" };
+      let base = { page: pageOrEmpty(slug), sha: "" };
       if (canPublish) {
         try {
           const latest = await loadPage({ data: { slug } });
@@ -763,7 +763,7 @@ function HistoryPanel({
   onClose,
   onLoad,
 }: {
-  slug: PageSlug;
+  slug: string;
   onClose: () => void;
   onLoad: (page: PageContent) => void;
 }) {

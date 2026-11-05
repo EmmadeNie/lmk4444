@@ -1,0 +1,11 @@
+{
+  "pages": [
+    { "slug": "home", "name": "Home", "status": "unlisted" },
+    { "slug": "artwork", "name": "Artwork", "status": "menu" },
+    { "slug": "tattoo", "name": "Tattoo", "status": "menu" },
+    { "slug": "installations", "name": "Installations", "status": "menu" },
+    { "slug": "projects", "name": "Projects", "status": "menu" },
+    { "slug": "shop", "name": "Shop", "status": "menu" },
+    { "slug": "tattoo-b", "name": "Tattoo (option B)", "status": "unlisted" }
+  ]
+}

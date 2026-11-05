@@ -12,6 +12,10 @@ block on the right. Nothing goes live until he presses **Publish**.
 - Every publish is a saved version. The clock button in the editor lists them; load an older one
   and publish it to undo a change.
 - Unpublished changes are kept in the browser, so a reload or a closed tab loses nothing.
+- `src/content/site.json` lists the pages: their menu order, names and status (**In menu**,
+  **Not in menu** = only through its address, **Offline** = nobody can open it). LMK manages it
+  on the /admin page list: New page, status, move up/down, delete. These changes publish straight
+  away. A new page starts empty and offline.
 - Lovable keeps working: the content files sync to Lovable like any other change.
 
 ## Setting it up (once)
@@ -50,5 +54,6 @@ everyone out. The GitHub token only lives in Vercel and can only write to this o
 3. Add a case to `BlockView` in `src/blocks/page-view.tsx`.
 4. Describe its fields in `src/blocks/registry.ts`.
 
-Adding a page: a new JSON file in `src/content/pages/`, an entry in `src/content/pages.ts` and a
-route file that renders `<PageView page={getPage("<slug>")} />`.
+Pages need no code: every `src/content/pages/<slug>.json` listed in `site.json` is served at
+`/<slug>` by `src/routes/$slug.tsx` (Home by `src/routes/index.tsx`), and the menu follows
+`site.json`.
