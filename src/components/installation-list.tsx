@@ -38,6 +38,7 @@ export function InstallationList({ stickyTop }: { stickyTop?: RefObject<HTMLElem
       // The boxes move through the space between the sticky intro and the bottom of the screen.
       const top = stickyTop?.current?.getBoundingClientRect().bottom ?? 0;
       const half = Math.max(1, (window.innerHeight - top) / 2);
+      const phone = window.innerWidth < 768;
       const middle = top + half;
       boxes.current.forEach((box) => {
         if (!box) return;
@@ -47,7 +48,9 @@ export function InstallationList({ stickyTop }: { stickyTop?: RefObject<HTMLElem
         const offset = Math.max(-1.4, Math.min(1.4, (rect.top + rect.height / 2 - middle) / half));
         const scale = 1 - 0.35 * Math.min(Math.abs(offset), 1);
         // Faded out by the time it reaches the intro.
-        const opacity = offset < 0 ? Math.max(0, 1 - Math.max(0, -offset - 0.3) / 0.55) : 1;
+        // On phones the intro takes more of the screen, so boxes fade out earlier.
+        const fadeFrom = phone ? 0.1 : 0.3;
+        const opacity = offset < 0 ? Math.max(0, 1 - Math.max(0, -offset - fadeFrom) / 0.5) : 1;
         box.style.transform = `translateY(${offset * 70}px) scale(${scale})`;
         box.style.opacity = String(opacity);
       });
@@ -91,7 +94,7 @@ export function InstallationList({ stickyTop }: { stickyTop?: RefObject<HTMLElem
                 ref={(element) => {
                   boxes.current[first] = element;
                 }}
-                className="bg-background/90 px-8 py-6 text-center will-change-transform"
+                className="w-[min(100%,22rem)] border border-structure/60 bg-background/90 px-8 py-8 text-center will-change-transform md:w-auto md:border-0 md:py-6"
               >
                 <span className="block font-display text-3xl uppercase">Installation archive</span>
                 <span className="mt-4 block text-sm text-muted-foreground">
@@ -110,7 +113,7 @@ export function InstallationList({ stickyTop }: { stickyTop?: RefObject<HTMLElem
                   }}
                   type="button"
                   onClick={() => setSelected(installation)}
-                  className="bg-background/90 px-8 py-8 text-center will-change-transform hover:bg-background md:px-14 md:py-10"
+                  className="w-[min(100%,22rem)] border border-structure/60 bg-background/90 px-8 py-8 text-center will-change-transform hover:bg-background md:w-auto md:border-0 md:px-14 md:py-10"
                   aria-label={`Open ${installation.title}`}
                 >
                   <span className="block font-display text-3xl uppercase sm:text-5xl">

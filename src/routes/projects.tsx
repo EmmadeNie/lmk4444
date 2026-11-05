@@ -82,8 +82,8 @@ function ProjectsPage() {
 
 function ProjectRow({ project }: { project: LmkProject }) {
   const content = (
-    <div className="mx-auto grid max-w-screen-2xl grid-cols-[4.75rem_minmax(0,1fr)] items-start gap-x-6 gap-y-3 px-5 py-5 md:min-h-28 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:px-8">
-      <div className="row-span-2 aspect-[3/4] w-[4.75rem] overflow-hidden bg-card md:hidden">
+    <div className="mx-auto grid max-w-screen-2xl grid-cols-1 items-start gap-x-6 gap-y-4 px-5 pb-8 pt-5 md:min-h-28 md:gap-y-3 md:py-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:px-8">
+      <div className="mb-1 aspect-[4/3] w-full overflow-hidden bg-card md:hidden">
         {project.image ? (
           <img
             src={project.image.src}
@@ -92,10 +92,10 @@ function ProjectRow({ project }: { project: LmkProject }) {
             loading="lazy"
           />
         ) : (
-          <MountainArt seed={Number(project.no) * 17} look={Number(project.no)} density={10} />
+          <MountainArt seed={Number(project.no) * 17} look={Number(project.no)} density={14} />
         )}
       </div>
-      <h2 className="min-w-0 self-end text-2xl font-medium uppercase leading-tight tracking-[0.04em] sm:text-3xl md:self-auto lg:text-[2.5rem]">
+      <h2 className="min-w-0 self-end text-3xl font-medium uppercase leading-tight tracking-[0.04em] md:self-auto lg:text-[2.5rem]">
         {project.title}
       </h2>
       <div className="flex flex-wrap items-center gap-2.5 md:justify-end">

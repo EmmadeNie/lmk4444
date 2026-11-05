@@ -43,7 +43,17 @@ function WorkImage({
 export function WorkGallery({ works, label, title, intro, noun }: WorkGalleryProps) {
   const [selected, setSelected] = useState<number | null>(null);
   const railRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
   const current = selected === null ? undefined : works[selected];
+
+  // Which card is centred, for the position counter shown on phones.
+  const track = () => {
+    const rail = railRef.current;
+    const card = rail?.firstElementChild as HTMLElement | null;
+    if (!rail || !card) return;
+    const step = card.offsetWidth + 16;
+    setActive(Math.min(works.length - 1, Math.max(0, Math.round(rail.scrollLeft / step))));
+  };
 
   const move = (direction: -1 | 1) => {
     const rail = railRef.current;
@@ -53,11 +63,11 @@ export function WorkGallery({ works, label, title, intro, noun }: WorkGalleryPro
 
   return (
     <>
-      <div className="mb-14 flex flex-col items-center text-center">
+      <div className="mb-10 flex flex-col items-center text-center md:mb-14">
         <span className="mb-4 text-xs font-semibold uppercase text-discipline">{label}</span>
         <h1 className="font-display text-5xl uppercase leading-none sm:text-7xl">{title}</h1>
         <p className="mt-5 max-w-lg text-base text-muted-foreground">{intro}</p>
-        <div className="mt-7 flex items-center gap-2">
+        <div className="mt-7 hidden items-center gap-2 md:flex">
           <Button
             variant="outline"
             size="icon"
@@ -81,6 +91,7 @@ export function WorkGallery({ works, label, title, intro, noun }: WorkGalleryPro
       </div>
       <div
         ref={railRef}
+        onScroll={track}
         className="tattoo-rail -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:-mx-8 md:px-8"
         aria-label={`${title} gallery`}
       >
@@ -88,7 +99,7 @@ export function WorkGallery({ works, label, title, intro, noun }: WorkGalleryPro
           <Button
             key={work.id}
             variant="ghost"
-            className="group relative block h-auto min-h-0 w-[64vw] max-w-none shrink-0 snap-center overflow-hidden rounded-md p-0 text-left normal-case sm:w-[34vw] lg:w-[18vw]"
+            className="group relative block h-auto min-h-0 w-[82vw] max-w-none shrink-0 snap-center overflow-hidden rounded-md p-0 text-left normal-case sm:w-[34vw] lg:w-[18vw]"
             onClick={() => setSelected(index)}
             aria-label={`Open ${work.category} ${noun} ${work.id}`}
           >
@@ -105,6 +116,19 @@ export function WorkGallery({ works, label, title, intro, noun }: WorkGalleryPro
             </div>
           </Button>
         ))}
+      </div>
+      <div className="mt-5 flex items-center gap-4 md:hidden" aria-hidden="true">
+        <span className="text-xs font-semibold tabular-nums text-foreground">
+          {String(active + 1).padStart(2, "0")}
+          <span className="text-metadata"> / {String(works.length).padStart(2, "0")}</span>
+        </span>
+        <span className="relative h-px flex-1 bg-structure/60">
+          <span
+            className="absolute inset-y-0 left-0 bg-discipline transition-[width] duration-300"
+            style={{ width: `${((active + 1) / works.length) * 100}%` }}
+          />
+        </span>
+        <span className="text-xs font-semibold uppercase text-metadata">Swipe</span>
       </div>
       {current && selected !== null ? (
         <div

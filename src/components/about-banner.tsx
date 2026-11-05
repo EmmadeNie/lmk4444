@@ -27,47 +27,50 @@ export function AboutBanner({
     <section
       ref={ref}
       tabIndex={0}
-      className={`group relative overflow-hidden border-b border-structure/60 outline-none ${pinned ? "md:sticky md:top-20" : ""}`}
+      className={`group relative overflow-clip border-b border-structure/60 outline-none ${pinned ? "md:sticky md:top-20" : ""}`}
     >
-      <div className={`overflow-hidden ${fitScreen ? "md:h-[calc(100svh-5rem)]" : ""}`}>
+      <div
+        className={`relative overflow-hidden ${fitScreen ? "h-[calc(100svh-5rem)]" : ""} ${pinned ? "max-md:sticky max-md:top-20" : ""} md:static`}
+      >
         <img
           src={about.portrait.src}
           alt={about.portrait.alt}
-          className={`block h-auto w-full ${pinned ? "" : "scale-[1.15] will-change-transform"} ${fitScreen ? "md:h-full md:object-cover" : ""}`}
+          className={`block w-full ${pinned ? "" : "scale-[1.15] will-change-transform"} ${fitScreen ? "h-full object-cover object-[62%_center] md:object-center" : "h-auto"}`}
           style={
             pinned ? undefined : { transform: "translate3d(0, calc(var(--about-p, 0) * 6%), 0)" }
           }
         />
-      </div>
-
-      <div
-        className={`px-5 pb-6 pt-8 transition-all duration-500 md:absolute md:inset-x-0 md:bottom-0 md:bg-gradient-to-t md:from-background/90 md:to-transparent md:p-8 md:pb-16 md:pt-24 lg:p-12 lg:pb-20 lg:pt-32 ${overlapped ? "md:pb-40 lg:pb-44" : ""}`}
-      >
         <div
-          className={
-            pinned
-              ? undefined
-              : "md:[transform:translate3d(0,calc(var(--about-p,0)*-2.5rem),0)] md:will-change-transform"
-          }
+          className={`${fitScreen ? "absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/70 to-transparent pb-10 pt-48" : "pb-6 pt-8"} px-5 transition-all duration-500 md:absolute md:inset-x-0 md:bottom-0 md:bg-gradient-to-t md:from-background/90 md:to-transparent md:p-8 md:pb-16 md:pt-24 lg:p-12 lg:pb-20 lg:pt-32 ${overlapped ? "md:pb-40 lg:pb-44" : ""}`}
         >
-          <span className="text-xs font-semibold uppercase text-discipline">{about.label}</span>
-          <Heading className="mt-4 font-display text-4xl uppercase md:text-5xl">
-            {about.heading}
-          </Heading>
+          <div
+            className={
+              pinned
+                ? undefined
+                : "md:[transform:translate3d(0,calc(var(--about-p,0)*-2.5rem),0)] md:will-change-transform"
+            }
+          >
+            <span className="text-xs font-semibold uppercase text-discipline max-md:text-foreground/85">{about.label}</span>
+            <Heading
+              className={`mt-4 font-display uppercase md:text-5xl ${fitScreen ? "text-6xl leading-[0.9]" : "text-4xl"}`}
+            >
+              {about.heading}
+            </Heading>
+          </div>
         </div>
       </div>
 
       <div
-        className={`px-5 pb-14 md:pointer-events-none md:absolute md:bottom-10 md:right-10 md:max-h-[calc(100%-5rem)] md:w-[22rem] md:translate-y-16 md:overflow-y-auto md:border md:border-structure/60 md:bg-background/85 md:p-10 md:opacity-0 md:backdrop-blur-md md:transition-all md:duration-700 md:ease-out md:group-hover:pointer-events-auto md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus:translate-y-0 md:group-focus:opacity-100 lg:bottom-16 lg:right-16 lg:w-[26rem] lg:p-12 ${overlapped ? "md:bottom-36 lg:bottom-40 md:max-h-[calc(100%-11rem)]" : ""}`}
+        className={`px-5 pb-14 ${pinned ? "max-md:relative max-md:z-10 max-md:border-t max-md:border-structure/60 max-md:bg-background max-md:pt-12" : ""} md:pointer-events-none md:absolute md:bottom-10 md:right-10 md:max-h-[calc(100%-5rem)] md:w-[22rem] md:translate-y-16 md:overflow-y-auto md:border md:border-structure/60 md:bg-background/85 md:p-10 md:opacity-0 md:backdrop-blur-md md:transition-all md:duration-700 md:ease-out md:group-hover:pointer-events-auto md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus:translate-y-0 md:group-focus:opacity-100 lg:bottom-16 lg:right-16 lg:w-[26rem] lg:p-12 ${overlapped ? "md:bottom-36 lg:bottom-40 md:max-h-[calc(100%-11rem)]" : ""}`}
       >
-        <div className="space-y-6 text-base leading-loose text-muted-foreground">
+        <div className="space-y-6 text-base leading-loose text-muted-foreground [&>p:first-child]:text-xl [&>p:first-child]:leading-relaxed [&>p:first-child]:text-foreground md:[&>p:first-child]:text-base md:[&>p:first-child]:leading-loose md:[&>p:first-child]:text-muted-foreground">
           {about.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
-        <dl className="mt-10 space-y-5">
+        <dl className="mt-10 grid grid-cols-2 gap-x-4 gap-y-6 border-t border-structure/60 pt-6 md:block md:space-y-5 md:border-0 md:pt-0">
           {about.facts.map(([term, detail]) => (
-            <div key={term}>
+            <div key={term} className="last:col-span-2">
               <dt className="text-xs uppercase text-metadata">{term}</dt>
               <dd className="mt-1 text-sm font-semibold uppercase">{detail}</dd>
             </div>
