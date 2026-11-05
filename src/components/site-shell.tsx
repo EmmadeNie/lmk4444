@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, ShoppingBag, X } from "lucide-react";
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
 const links = [
@@ -27,6 +27,16 @@ export function LmkLogo({ suffix }: { suffix?: string | undefined }) {
 export function SiteShell({ children, suffix, cartCount = 0, background }: { children: ReactNode; suffix?: string; cartCount?: number; background?: CSSProperties }) {
   const [open, setOpen] = useState(false);
 
+  // Keep the page still behind the full-screen phone menu.
+  useEffect(() => {
+    if (!open) return;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = overflow;
+    };
+  }, [open]);
+
   return (
     <div className={background ? "relative isolate min-h-screen text-foreground" : "min-h-screen bg-background text-foreground"}>
       {background ? <div aria-hidden="true" className="fixed inset-0 -z-10" style={background} /> : null}
@@ -48,17 +58,64 @@ export function SiteShell({ children, suffix, cartCount = 0, background }: { chi
             {open ? <X size={22} /> : <Menu size={22} />}
           </Button>
         </div>
-        {open ? (
-          <nav className="border-t border-structure bg-background px-5 py-5 md:hidden" aria-label="Mobile navigation">
-            {links.map((link) => <Link key={link.to} to={link.to} onClick={() => setOpen(false)} className="block border-b border-structure/50 py-4 font-display text-xl uppercase">{link.label}</Link>)}
-          </nav>
-        ) : null}
       </header>
+      {/* Outside the header: its backdrop blur would otherwise clip this fixed panel to the bar. */}
+      {open ? (
+        <nav
+          className="fixed inset-x-0 bottom-0 top-20 z-40 flex flex-col overflow-y-auto bg-background px-5 pb-8 pt-6 md:hidden"
+          aria-label="Mobile navigation"
+        >
+          <ol className="border-t border-structure/60">
+            {links.map((link, index) => (
+              <li
+                key={link.to}
+                className="animate-in fade-in slide-in-from-bottom-2 fill-mode-both duration-500"
+                style={{ animationDelay: `${index * 60}ms` }}
+              >
+                <Link
+                  to={link.to}
+                  onClick={() => setOpen(false)}
+                  className="flex items-baseline gap-4 border-b border-structure/60 py-5 font-display text-[2rem] uppercase leading-none"
+                  activeProps={{ className: "text-discipline" }}
+                >
+                  <span className="w-7 shrink-0 font-sans text-xs font-semibold text-metadata tabular-nums">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-auto flex items-end justify-between pt-10 text-xs uppercase text-muted-foreground">
+            <span>Artwork · Tattoo · Space</span>
+            <span className="text-metadata">LMK © 2026</span>
+          </div>
+        </nav>
+      ) : null}
       <main className="pt-20">{children}</main>
-      <footer className="border-t border-structure/60 px-5 py-10 md:px-8">
+      {/* Above any pinned art on the page, so the footer is never covered. */}
+      <footer className="relative z-10 border-t border-structure/60 bg-background px-5 pb-10 pt-14 md:py-10 md:px-8">
         <div className="mx-auto flex max-w-screen-2xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-          <LmkLogo />
-          <p className="max-w-sm text-xs uppercase text-muted-foreground">Artwork · Tattoo · Installations · Projects · Editions</p>
+          <Link to="/" aria-label="LMK home" className="w-fit">
+            <span className="block font-display text-7xl uppercase leading-none sm:hidden">
+              <span className="border-b-4 border-current">LMK</span>
+            </span>
+            <span className="hidden sm:block">
+              <LmkLogo />
+            </span>
+          </Link>
+          <nav className="grid grid-cols-2 border-t border-structure/60 sm:hidden" aria-label="Footer navigation">
+            {links.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className="border-b border-structure/60 py-4 text-sm font-semibold uppercase text-muted-foreground odd:pr-4 even:pl-4 even:border-l"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <p className="hidden max-w-sm text-xs uppercase text-muted-foreground sm:block">Artwork · Tattoo · Installations · Projects · Editions</p>
           <span className="text-xs text-metadata">LMK © 2026</span>
         </div>
       </footer>
