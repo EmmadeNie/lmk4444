@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { useCart } from "@/lib/cart";
 
 const links = [
   { to: "/artwork" as const, label: "Artwork" },
@@ -24,8 +25,9 @@ export function LmkLogo({ suffix }: { suffix?: string | undefined }) {
  * `background` lets a page swap the flat background for its own, such as a pattern. It stays put
  * behind the page (and fills the header bar) while the content scrolls over it.
  */
-export function SiteShell({ children, suffix, cartCount = 0, background }: { children: ReactNode; suffix?: string; cartCount?: number; background?: CSSProperties }) {
+export function SiteShell({ children, suffix, background }: { children: ReactNode; suffix?: string | undefined; background?: CSSProperties | undefined }) {
   const [open, setOpen] = useState(false);
+  const cartCount = useCart().count;
 
   // Keep the page still behind the full-screen phone menu.
   useEffect(() => {

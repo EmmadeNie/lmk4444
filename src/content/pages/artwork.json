@@ -1,0 +1,59 @@
+{
+  "title": "LMKartwork — Artwork",
+  "description": "Paintings, drawings, prints and mixed media by LMK. Art is where every other discipline begins.",
+  "logoSuffix": "artwork",
+  "background": "plain",
+  "hidden": false,
+  "blocks": [
+    {
+      "id": "artwork-header",
+      "type": "imageHeader",
+      "label": "00 / Artwork",
+      "heading": "Artwork",
+      "image": { "src": "/images/lmk-art-banner.jpg", "alt": "LMK holding a bundle of paint brushes in yellow light" },
+      "pinned": true
+    },
+    {
+      "id": "artwork-process",
+      "type": "steps",
+      "label": "How I work",
+      "heading": "Art comes first",
+      "intro": "Drawing, painting and designing are where everything I make begins. I work from intuition, nature and the stories around me, and let each piece find its own form.",
+      "steps": [
+        { "title": "Sketchbook", "text": "Every work starts on paper: quick lines, studies and ideas collected along the way." },
+        { "title": "Painting", "text": "Colour, layers and texture. I work on canvas, paper and whatever surface the idea asks for." },
+        { "title": "Mixed media", "text": "Prints, collage and found materials. I like to cross techniques and see what happens." },
+        { "title": "Commissions", "text": "Want a piece for your home or space? Tell me what you have in mind and I'll make something just for you." },
+        { "title": "Price on request", "text": "Original works and commissions are priced individually. Ask me about available pieces." }
+      ],
+      "background": "black",
+      "backgroundImage": { "src": "", "alt": "" },
+      "overlap": true,
+      "buttonLabel": "Gallery",
+      "buttonLink": "#gallery"
+    },
+    {
+      "id": "artwork-gallery",
+      "type": "gallery",
+      "label": "Selected works",
+      "title": "Gallery",
+      "intro": "Selected paintings, drawings, prints and mixed media.",
+      "noun": "artwork",
+      "anchor": "gallery",
+      "background": "black",
+      "backgroundImage": { "src": "", "alt": "" },
+      "works": [
+        { "id": "A01", "category": "Painting", "alt": "Placeholder for artwork A01", "src": "" },
+        { "id": "A02", "category": "Drawing", "alt": "Placeholder for artwork A02", "src": "" },
+        { "id": "A03", "category": "Painting", "alt": "Placeholder for artwork A03", "src": "" },
+        { "id": "A04", "category": "Print", "alt": "Placeholder for artwork A04", "src": "" },
+        { "id": "A05", "category": "Mixed media", "alt": "Placeholder for artwork A05", "src": "" },
+        { "id": "A06", "category": "Drawing", "alt": "Placeholder for artwork A06", "src": "" },
+        { "id": "A07", "category": "Painting", "alt": "Placeholder for artwork A07", "src": "" },
+        { "id": "A08", "category": "Study", "alt": "Placeholder for artwork A08", "src": "" },
+        { "id": "A09", "category": "Print", "alt": "Placeholder for artwork A09", "src": "" },
+        { "id": "A10", "category": "Mixed media", "alt": "Placeholder for artwork A10", "src": "" }
+      ]
+    }
+  ]
+}

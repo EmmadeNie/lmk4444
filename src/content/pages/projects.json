@@ -1,0 +1,62 @@
+{
+  "title": "LMKprojects — Complete index",
+  "description": "The cross-disciplinary project index for LMK, spanning tattoo, installations, and ongoing studies.",
+  "logoSuffix": "projects",
+  "background": "plain",
+  "hidden": false,
+  "blocks": [
+    {
+      "id": "projects-index",
+      "type": "projectIndex",
+      "label": "03 / Index",
+      "heading": "Projects",
+      "text": "A shared register across disciplines. Each entry keeps its own context while remaining part of the larger practice.",
+      "items": [
+        {
+          "id": "p001",
+          "no": "001",
+          "title": "Tattoo archive",
+          "tags": [
+            "Tattoo",
+            "Fine line"
+          ],
+          "status": "10 works",
+          "link": "/tattoo",
+          "image": {
+            "src": "/images/tattoo/lmk-tattoo-8.jpeg",
+            "alt": "Large fine-line botanical back tattoo"
+          }
+        },
+        {
+          "id": "p002",
+          "no": "002",
+          "title": "Installation archive",
+          "tags": [
+            "Installation",
+            "Spatial"
+          ],
+          "status": "Open archive",
+          "link": "/installations",
+          "image": {
+            "src": "",
+            "alt": ""
+          }
+        },
+        {
+          "id": "p003",
+          "no": "003",
+          "title": "Independent studies",
+          "tags": [
+            "Mixed media"
+          ],
+          "status": "Ongoing",
+          "link": "",
+          "image": {
+            "src": "",
+            "alt": ""
+          }
+        }
+      ]
+    }
+  ]
+}

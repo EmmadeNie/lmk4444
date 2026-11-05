@@ -1,0 +1,74 @@
+{
+  "title": "LMKinstallations — Spatial work",
+  "description": "The developing archive for installations and spatial work by LMK.",
+  "logoSuffix": "installations",
+  "background": "pattern",
+  "hidden": false,
+  "blocks": [
+    {
+      "id": "installations-list",
+      "type": "installations",
+      "label": "02 / Space",
+      "heading": "Work made\nfor a place",
+      "text": "This section is reserved for LMK’s installation and spatial practice. Click an installation to see images.",
+      "archiveTitle": "Installation archive",
+      "archiveText": "Project documentation can be added here.",
+      "items": [
+        {
+          "id": "podium-loveland",
+          "title": "Podium Loveland",
+          "caption": "Stage installation · placeholder text",
+          "images": [],
+          "placeholderImages": 4,
+          "videoUrl": "",
+          "videoPlaceholder": false
+        },
+        {
+          "id": "projection-mapping-collective",
+          "title": "Projection mapping Collective",
+          "caption": "Projection mapping · placeholder text",
+          "images": [],
+          "placeholderImages": 3,
+          "videoUrl": "",
+          "videoPlaceholder": true
+        },
+        {
+          "id": "example-light-room",
+          "title": "Light room",
+          "caption": "Example installation · placeholder",
+          "images": [],
+          "placeholderImages": 3,
+          "videoUrl": "",
+          "videoPlaceholder": false
+        },
+        {
+          "id": "example-mountain-pavilion",
+          "title": "Mountain pavilion",
+          "caption": "Example installation · placeholder",
+          "images": [],
+          "placeholderImages": 4,
+          "videoUrl": "",
+          "videoPlaceholder": false
+        },
+        {
+          "id": "example-garden-shrine",
+          "title": "Garden shrine",
+          "caption": "Example installation · placeholder",
+          "images": [],
+          "placeholderImages": 2,
+          "videoUrl": "",
+          "videoPlaceholder": false
+        },
+        {
+          "id": "example-night-market",
+          "title": "Night market wall",
+          "caption": "Example installation · placeholder",
+          "images": [],
+          "placeholderImages": 3,
+          "videoUrl": "",
+          "videoPlaceholder": true
+        }
+      ]
+    }
+  ]
+}

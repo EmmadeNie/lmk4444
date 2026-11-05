@@ -1,0 +1,85 @@
+{
+  "title": "LMKtattoo — Tattoo archive (option B)",
+  "description": "",
+  "logoSuffix": "tattoo",
+  "background": "plain",
+  "hidden": true,
+  "blocks": [
+    {
+      "id": "tattoo-b-gallery",
+      "type": "gallery",
+      "label": "01 / Ink",
+      "title": "Gallery",
+      "intro": "Selected tattoo work across line, form, type, image, and blackwork.",
+      "noun": "tattoo",
+      "anchor": "gallery",
+      "background": "mountain",
+      "backgroundImage": {
+        "src": "",
+        "alt": ""
+      },
+      "works": [
+        {
+          "id": "T01",
+          "category": "Geometric",
+          "alt": "Fine-line nested square tattoo",
+          "src": "/images/tattoo/lmk-tattoo-1.jpeg"
+        },
+        {
+          "id": "T02",
+          "category": "Typography",
+          "alt": "Small scientific formula tattoo",
+          "src": "/images/tattoo/lmk-tattoo-2.jpeg"
+        },
+        {
+          "id": "T03",
+          "category": "Typography",
+          "alt": "Scientific notation tattoo near the elbow",
+          "src": "/images/tattoo/lmk-tattoo-3.jpeg"
+        },
+        {
+          "id": "T04",
+          "category": "Figurative",
+          "alt": "Small hand-drawn face tattoo",
+          "src": "/images/tattoo/lmk-tattoo-4.jpeg"
+        },
+        {
+          "id": "T05",
+          "category": "Figurative",
+          "alt": "Fine-line winged creature tattoo",
+          "src": "/images/tattoo/lmk-tattoo-5.jpeg"
+        },
+        {
+          "id": "T06",
+          "category": "Figurative",
+          "alt": "Blackwork figure with flying birds tattoo",
+          "src": "/images/tattoo/lmk-tattoo-6.jpeg"
+        },
+        {
+          "id": "T07",
+          "category": "Typography",
+          "alt": "Layered FOCUS lettering tattoo",
+          "src": "/images/tattoo/lmk-tattoo-7.jpeg"
+        },
+        {
+          "id": "T08",
+          "category": "Botanical",
+          "alt": "Large fine-line botanical back tattoo",
+          "src": "/images/tattoo/lmk-tattoo-8.jpeg"
+        },
+        {
+          "id": "T09",
+          "category": "Figurative",
+          "alt": "Abstract falling figures tattoo",
+          "src": "/images/tattoo/lmk-tattoo-9.jpeg"
+        },
+        {
+          "id": "T10",
+          "category": "Blackwork",
+          "alt": "Geometric blackwork armband tattoo",
+          "src": "/images/tattoo/lmk-tattoo-10.jpeg"
+        }
+      ]
+    }
+  ]
+}

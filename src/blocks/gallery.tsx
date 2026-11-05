@@ -2,6 +2,9 @@ import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { MountainArt } from "@/components/mountain-art";
 import { Button } from "@/components/ui/button";
+import type { BlockOf } from "@/content/schema";
+import { imageUrl } from "@/lib/image-url";
+import { BlockBackdrop } from "./shared";
 
 export type GalleryWork = {
   id: string;
@@ -32,7 +35,7 @@ function WorkImage({
   className: string;
 }) {
   return work.src ? (
-    <img src={work.src} alt={work.alt} className={className} />
+    <img src={imageUrl(work.src)} alt={work.alt} className={className} loading="lazy" />
   ) : (
     <div role="img" aria-label={work.alt} className={className}>
       <MountainArt seed={work.seed ?? (index + 1) * 31} look={index} density={20} />
@@ -64,9 +67,11 @@ export function WorkGallery({ works, label, title, intro, noun }: WorkGalleryPro
   return (
     <>
       <div className="mb-10 flex flex-col items-center text-center md:mb-14">
-        <span className="mb-4 text-xs font-semibold uppercase text-discipline">{label}</span>
+        {label ? (
+          <span className="mb-4 text-xs font-semibold uppercase text-discipline">{label}</span>
+        ) : null}
         <h1 className="font-display text-5xl uppercase leading-none sm:text-7xl">{title}</h1>
-        <p className="mt-5 max-w-lg text-base text-muted-foreground">{intro}</p>
+        {intro ? <p className="mt-5 max-w-lg text-base text-muted-foreground">{intro}</p> : null}
         <div className="mt-7 hidden items-center gap-2 md:flex">
           <Button
             variant="outline"
@@ -125,7 +130,7 @@ export function WorkGallery({ works, label, title, intro, noun }: WorkGalleryPro
         <span className="relative h-px flex-1 bg-structure/60">
           <span
             className="absolute inset-y-0 left-0 bg-discipline transition-[width] duration-300"
-            style={{ width: `${((active + 1) / works.length) * 100}%` }}
+            style={{ width: `${works.length ? ((active + 1) / works.length) * 100 : 0}%` }}
           />
         </span>
         <span className="text-xs font-semibold uppercase text-metadata">Swipe</span>
@@ -161,5 +166,49 @@ export function WorkGallery({ works, label, title, intro, noun }: WorkGalleryPro
         </div>
       ) : null}
     </>
+  );
+}
+
+/**
+ * Gallery block: a sliding rail of works that open full screen. On a black background it also
+ * covers anything pinned above it (the tattoo mountain art, the artwork banner) as it scrolls up.
+ */
+export function GalleryBlock({ block }: { block: BlockOf<"gallery"> }) {
+  const gallery = (
+    <WorkGallery
+      works={block.works}
+      label={block.label}
+      title={block.title}
+      intro={block.intro}
+      noun={block.noun || "work"}
+    />
+  );
+  const anchor = block.anchor || undefined;
+
+  if (block.background === "black") {
+    return (
+      <div className="relative z-10 bg-background">
+        <section
+          id={anchor}
+          className="mx-auto max-w-screen-2xl scroll-mt-20 overflow-hidden px-5 pb-28 pt-16 md:px-8 md:pt-24"
+        >
+          {gallery}
+        </section>
+      </div>
+    );
+  }
+
+  return (
+    <section id={anchor} className="relative isolate scroll-mt-20 overflow-hidden">
+      {block.background === "mountain" ? (
+        <>
+          <MountainArt seed={7} stripes density={34} className="absolute inset-0 -z-20" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/40 via-background/70 to-background" />
+        </>
+      ) : (
+        <BlockBackdrop background={block.background} image={block.backgroundImage} />
+      )}
+      <div className="mx-auto max-w-screen-2xl px-5 pb-28 pt-16 md:px-8 md:pt-24">{gallery}</div>
+    </section>
   );
 }
