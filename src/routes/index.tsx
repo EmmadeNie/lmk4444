@@ -9,5 +9,6 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  return <PageView page={getPage("home")} />;
+  const page = getPage("home");
+  return page ? <PageView page={page} /> : null;
 }

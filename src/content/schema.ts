@@ -189,3 +189,43 @@ export const pageSchema = z.object({
 });
 
 export type PageContent = z.infer<typeof pageSchema>;
+
+/**
+ * Where a page shows up. "menu": in the site menu. "unlisted": works through its address but isn't
+ * in the menu. "offline": nobody can open it (only the editor).
+ */
+export const pageStatusSchema = z.enum(["menu", "unlisted", "offline"]);
+export type PageStatus = z.infer<typeof pageStatusSchema>;
+
+/** Page addresses: lowercase letters, numbers and dashes, like "paintings" or "tattoo-b". */
+export const slugSchema = z
+  .string()
+  .min(1)
+  .max(40)
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+
+/** Addresses that belong to the site itself and can't be used for a page. */
+export const reservedSlugs = ["admin", "art", "api", "images", "assets", "uploads", "home"];
+
+/** The list of pages: their order in the menu, names and status. Lives in src/content/site.json. */
+export const siteSchema = z
+  .object({
+    pages: z
+      .array(
+        z.object({
+          slug: slugSchema,
+          /** Name in the menu and in the editor. */
+          name: z.string().min(1).max(60),
+          status: pageStatusSchema.default("menu"),
+        }),
+      )
+      .min(1),
+  })
+  .refine((site) => site.pages.some((page) => page.slug === "home"), "The Home page is missing.")
+  .refine(
+    (site) => new Set(site.pages.map((page) => page.slug)).size === site.pages.length,
+    "Two pages have the same address.",
+  );
+
+export type SiteContent = z.infer<typeof siteSchema>;
+export type SitePage = SiteContent["pages"][number];

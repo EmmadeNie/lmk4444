@@ -10,13 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as ArtRouteImport } from './routes/art'
-import { Route as ArtworkRouteImport } from './routes/artwork'
-import { Route as InstallationsRouteImport } from './routes/installations'
-import { Route as ProjectsRouteImport } from './routes/projects'
-import { Route as ShopRouteImport } from './routes/shop'
-import { Route as TattooRouteImport } from './routes/tattoo'
-import { Route as TattooBRouteImport } from './routes/tattoo-b'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminSlugRouteImport } from './routes/admin/$slug'
 import { Route as AdminPreviewSlugRouteImport } from './routes/admin/preview/$slug'
@@ -26,39 +21,14 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SlugRoute = SlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArtRoute = ArtRouteImport.update({
   id: '/art',
   path: '/art',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArtworkRoute = ArtworkRouteImport.update({
-  id: '/artwork',
-  path: '/artwork',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InstallationsRoute = InstallationsRouteImport.update({
-  id: '/installations',
-  path: '/installations',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsRoute = ProjectsRouteImport.update({
-  id: '/projects',
-  path: '/projects',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ShopRoute = ShopRouteImport.update({
-  id: '/shop',
-  path: '/shop',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TattooRoute = TattooRouteImport.update({
-  id: '/tattoo',
-  path: '/tattoo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TattooBRoute = TattooBRouteImport.update({
-  id: '/tattoo-b',
-  path: '/tattoo-b',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -79,26 +49,16 @@ const AdminPreviewSlugRoute = AdminPreviewSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRoute
   '/art': typeof ArtRoute
-  '/artwork': typeof ArtworkRoute
-  '/installations': typeof InstallationsRoute
-  '/projects': typeof ProjectsRoute
-  '/shop': typeof ShopRoute
-  '/tattoo': typeof TattooRoute
-  '/tattoo-b': typeof TattooBRoute
   '/admin/$slug': typeof AdminSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/preview/$slug': typeof AdminPreviewSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRoute
   '/art': typeof ArtRoute
-  '/artwork': typeof ArtworkRoute
-  '/installations': typeof InstallationsRoute
-  '/projects': typeof ProjectsRoute
-  '/shop': typeof ShopRoute
-  '/tattoo': typeof TattooRoute
-  '/tattoo-b': typeof TattooBRoute
   '/admin/$slug': typeof AdminSlugRoute
   '/admin': typeof AdminIndexRoute
   '/admin/preview/$slug': typeof AdminPreviewSlugRoute
@@ -106,13 +66,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRoute
   '/art': typeof ArtRoute
-  '/artwork': typeof ArtworkRoute
-  '/installations': typeof InstallationsRoute
-  '/projects': typeof ProjectsRoute
-  '/shop': typeof ShopRoute
-  '/tattoo': typeof TattooRoute
-  '/tattoo-b': typeof TattooBRoute
   '/admin/$slug': typeof AdminSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/preview/$slug': typeof AdminPreviewSlugRoute
@@ -121,39 +76,19 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$slug'
     | '/art'
-    | '/artwork'
-    | '/installations'
-    | '/projects'
-    | '/shop'
-    | '/tattoo'
-    | '/tattoo-b'
     | '/admin/$slug'
     | '/admin/'
     | '/admin/preview/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
-    | '/art'
-    | '/artwork'
-    | '/installations'
-    | '/projects'
-    | '/shop'
-    | '/tattoo'
-    | '/tattoo-b'
-    | '/admin/$slug'
-    | '/admin'
-    | '/admin/preview/$slug'
+    '/' | '/$slug' | '/art' | '/admin/$slug' | '/admin' | '/admin/preview/$slug'
   id:
     | '__root__'
     | '/'
+    | '/$slug'
     | '/art'
-    | '/artwork'
-    | '/installations'
-    | '/projects'
-    | '/shop'
-    | '/tattoo'
-    | '/tattoo-b'
     | '/admin/$slug'
     | '/admin/'
     | '/admin/preview/$slug'
@@ -161,13 +96,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SlugRoute: typeof SlugRoute
   ArtRoute: typeof ArtRoute
-  ArtworkRoute: typeof ArtworkRoute
-  InstallationsRoute: typeof InstallationsRoute
-  ProjectsRoute: typeof ProjectsRoute
-  ShopRoute: typeof ShopRoute
-  TattooRoute: typeof TattooRoute
-  TattooBRoute: typeof TattooBRoute
   AdminSlugRoute: typeof AdminSlugRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminPreviewSlugRoute: typeof AdminPreviewSlugRoute
@@ -182,53 +112,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$slug': {
+      id: '/$slug'
+      path: '/$slug'
+      fullPath: '/$slug'
+      preLoaderRoute: typeof SlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/art': {
       id: '/art'
       path: '/art'
       fullPath: '/art'
       preLoaderRoute: typeof ArtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/artwork': {
-      id: '/artwork'
-      path: '/artwork'
-      fullPath: '/artwork'
-      preLoaderRoute: typeof ArtworkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/installations': {
-      id: '/installations'
-      path: '/installations'
-      fullPath: '/installations'
-      preLoaderRoute: typeof InstallationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects': {
-      id: '/projects'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof ProjectsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shop': {
-      id: '/shop'
-      path: '/shop'
-      fullPath: '/shop'
-      preLoaderRoute: typeof ShopRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tattoo': {
-      id: '/tattoo'
-      path: '/tattoo'
-      fullPath: '/tattoo'
-      preLoaderRoute: typeof TattooRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tattoo-b': {
-      id: '/tattoo-b'
-      path: '/tattoo-b'
-      fullPath: '/tattoo-b'
-      preLoaderRoute: typeof TattooBRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -257,13 +152,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SlugRoute: SlugRoute,
   ArtRoute: ArtRoute,
-  ArtworkRoute: ArtworkRoute,
-  InstallationsRoute: InstallationsRoute,
-  ProjectsRoute: ProjectsRoute,
-  ShopRoute: ShopRoute,
-  TattooRoute: TattooRoute,
-  TattooBRoute: TattooBRoute,
   AdminSlugRoute: AdminSlugRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminPreviewSlugRoute: AdminPreviewSlugRoute,

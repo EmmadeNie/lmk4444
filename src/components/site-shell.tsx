@@ -3,14 +3,11 @@ import { Menu, ShoppingBag, X } from "lucide-react";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
+import { livePage, menuPages } from "@/content/pages";
 
-const links = [
-  { to: "/artwork" as const, label: "Artwork" },
-  { to: "/tattoo" as const, label: "Tattoo" },
-  { to: "/installations" as const, label: "Installations" },
-  { to: "/projects" as const, label: "Projects" },
-  { to: "/shop" as const, label: "Shop" },
-];
+// The menu follows the pages marked "In menu" in the editor (src/content/site.json).
+const links = menuPages.map((page) => ({ slug: page.slug, label: page.name }));
+const hasShop = Boolean(livePage("shop"));
 
 export function LmkLogo({ suffix }: { suffix?: string | undefined }) {
   return (
@@ -47,14 +44,16 @@ export function SiteShell({ children, suffix, background }: { children: ReactNod
           <Link to="/" aria-label="LMK home" onClick={() => setOpen(false)}><LmkLogo suffix={suffix} /></Link>
           <nav className="hidden items-center gap-8 md:flex" aria-label="Primary navigation">
             {links.map((link) => (
-              <Link key={link.to} to={link.to} className="text-xs font-semibold uppercase text-muted-foreground transition-colors hover:text-interactive" activeProps={{ className: "text-discipline" }}>
+              <Link key={link.slug} to="/$slug" params={{ slug: link.slug }} className="text-xs font-semibold uppercase text-muted-foreground transition-colors hover:text-interactive" activeProps={{ className: "text-discipline" }}>
                 {link.label}
               </Link>
             ))}
-            <Link to="/shop" aria-label={`Cart with ${cartCount} items`} className="relative text-commerce">
+            {hasShop ? (
+            <Link to="/$slug" params={{ slug: "shop" }} aria-label={`Cart with ${cartCount} items`} className="relative text-commerce">
               <ShoppingBag size={18} strokeWidth={1.7} />
               {cartCount > 0 ? <span className="absolute -right-2 -top-2 text-[9px] font-bold">{cartCount}</span> : null}
             </Link>
+            ) : null}
           </nav>
           <Button variant="ghost" className="h-11 w-11 px-0 md:hidden" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label="Toggle menu">
             {open ? <X size={22} /> : <Menu size={22} />}
@@ -70,12 +69,13 @@ export function SiteShell({ children, suffix, background }: { children: ReactNod
           <ol className="border-t border-structure/60">
             {links.map((link, index) => (
               <li
-                key={link.to}
+                key={link.slug}
                 className="animate-in fade-in slide-in-from-bottom-2 fill-mode-both duration-500"
                 style={{ animationDelay: `${index * 60}ms` }}
               >
                 <Link
-                  to={link.to}
+                  to="/$slug"
+                  params={{ slug: link.slug }}
                   onClick={() => setOpen(false)}
                   className="flex items-baseline gap-4 border-b border-structure/60 py-5 font-display text-[2rem] uppercase leading-none"
                   activeProps={{ className: "text-discipline" }}
@@ -109,8 +109,9 @@ export function SiteShell({ children, suffix, background }: { children: ReactNod
           <nav className="grid grid-cols-2 border-t border-structure/60 sm:hidden" aria-label="Footer navigation">
             {links.map((link) => (
               <Link
-                key={link.to}
-                to={link.to}
+                key={link.slug}
+                to="/$slug"
+                  params={{ slug: link.slug }}
                 className="border-b border-structure/60 py-4 text-sm font-semibold uppercase text-muted-foreground odd:pr-4 even:pl-4 even:border-l"
               >
                 {link.label}
