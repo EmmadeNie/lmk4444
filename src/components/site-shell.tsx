@@ -90,7 +90,7 @@ export function SiteShell({ children, suffix, background }: { children: ReactNod
           </ol>
           <div className="mt-auto flex items-end justify-between pt-10 text-xs uppercase text-muted-foreground">
             <span>Artwork · Tattoo · Space</span>
-            <span className="text-metadata">LMK © 2026 · version-lamak</span>
+            <span className="text-metadata">LMK © 2026</span>
           </div>
         </nav>
       ) : null}
@@ -118,7 +118,7 @@ export function SiteShell({ children, suffix, background }: { children: ReactNod
             ))}
           </nav>
           <p className="hidden max-w-sm text-xs uppercase text-muted-foreground sm:block">Artwork · Tattoo · Installations · Projects · Editions</p>
-          <span className="text-xs text-metadata">LMK © 2026 · version-lamak</span>
+          <span className="text-xs text-metadata">LMK © 2026</span>
         </div>
       </footer>
     </div>
