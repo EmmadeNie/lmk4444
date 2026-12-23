@@ -118,7 +118,10 @@ export function SiteShell({ children, suffix, background }: { children: ReactNod
             ))}
           </nav>
           <p className="hidden max-w-sm text-xs uppercase text-muted-foreground sm:block">Artwork · Tattoo · Installations · Projects · Editions</p>
-          <span className="text-xs text-metadata">LMK © 2026</span>
+          <span className="flex items-center gap-2 text-xs text-metadata">
+            LMK © 2026
+            <span className="rounded bg-red-600 px-1.5 py-0.5 font-semibold text-white">version-lamak</span>
+          </span>
         </div>
       </footer>
     </div>
