@@ -1,0 +1,23 @@
+name: Deploy version-lamak to Vercel
+
+# Vercel's Hobby plan blocks deployments from Git authors who are not on the
+# Vercel team. A Deploy Hook is not tied to the commit author, so on every push
+# to version-lamak we call the hook and Vercel builds the latest commit.
+on:
+  push:
+    branches: [version-lamak]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel Deploy Hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_LAMAK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "Secret VERCEL_DEPLOY_HOOK_LAMAK is not set" >&2
+            exit 1
+          fi
+          curl -fsS -X POST "$HOOK"
